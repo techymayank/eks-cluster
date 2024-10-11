@@ -1,0 +1,5 @@
+bucket     = "terraform-project-tfstatess"
+key        = "eks/terraform.tfstate"
+access_key = ""
+secret_key = ""
+region     = "us-east-1"
