@@ -50,14 +50,40 @@ module "eks" {
 }
 
 module "autoscale" {
+  count  = var.create_autoscale == true ? 1 : 0
   source = "../modules/autoscaling"
   # depends_on      = [module.eks[0]]
   cluster_name    = local.eks_cluster_name
-  cluster_id     = module.eks[0].cluster_id
-  cluster_identity_oidc_issuer_arn = module.eks[0].cluster_identity_oidc_issuer_arn
-  cluster_identity_oidc_issuer = module.eks[0].cluster_oidc_issuer_url
+  cluster_identity_oidc_issuer_arn = try(module.eks[0].cluster_identity_oidc_issuer_arn,"")
+  cluster_identity_oidc_issuer = try(module.eks[0].cluster_oidc_issuer_url,"")
   aws_region                       = data.aws_region.current.name
 }
 
 data "aws_region" "current" {}
+
+provider "kubernetes" {
+  host                   = try(module.eks[0].cluster_endpoint,"")
+  # token                  = data.aws_eks_cluster_auth.this.token
+  cluster_ca_certificate = try(base64decode(module.eks[0].cluster_certificate_authority_data),null)
+  exec {
+    api_version = "client.authentication.k8s.io/v1beta1"
+    command     = "aws"
+    # This requires the awscli to be installed locally where Terraform is executed
+    args = ["eks", "get-token", "--cluster-name", local.eks_cluster_name]
+  }
+}
+
+provider "helm" {
+  kubernetes {
+    host                   = try(module.eks[0].cluster_endpoint,"")
+    # token                  = data.aws_eks_cluster_auth.this.token
+    cluster_ca_certificate = try(base64decode(module.eks[0].cluster_certificate_authority_data),null)
+    exec {
+    api_version = "client.authentication.k8s.io/v1beta1"
+    command     = "aws"
+    # This requires the awscli to be installed locally where Terraform is executed
+    args = ["eks", "get-token", "--cluster-name", local.eks_cluster_name]
+  }
+  }
+}
 

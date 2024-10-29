@@ -1,4 +1,4 @@
-bucket     = "terraform-project-tfstatess"
+bucket     = "xstrela-terraform-state"
 key        = "eks/terraform.tfstate"
 access_key = ""
 secret_key = ""

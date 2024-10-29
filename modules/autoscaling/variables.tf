@@ -8,10 +8,6 @@ variable "cluster_name" {
   type        = string
   description = "The name of the cluster"
 }
-variable "cluster_id" {
-  type        = string
-  description = "The id of the cluster"
-}
 
 variable "aws_region" {
   type        = string

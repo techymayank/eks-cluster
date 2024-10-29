@@ -4,7 +4,7 @@ locals {
     "environment" = var.environment
   })
   eks_cluster_name = "${var.environment}-${var.project_name}-eks"
-  bucket           = "${var.project_name}-tfstatess"
+
 
   selected_azs         = slice(var.azs, 0, var.az_count)
   existing_az_count    = length(local.selected_azs)
