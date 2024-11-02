@@ -4,8 +4,8 @@ resource "helm_release" "lb_controller" {
   name       = var.helm_chart_name
   chart      = var.helm_chart_release_name
   repository = var.helm_chart_repo
-#   version    = var.helm_chart_version
-  namespace  = var.namespace
+  #   version    = var.helm_chart_version
+  namespace = var.namespace
 
   set {
     name  = "clusterName"
@@ -13,8 +13,8 @@ resource "helm_release" "lb_controller" {
   }
   set {
     name  = "region"
-    value = "${var.aws_region}"
-  }    
+    value = var.aws_region
+  }
 
   set {
     name  = "rbac.create"
@@ -48,7 +48,7 @@ resource "kubernetes_ingress_class_v1" "ingress_class_default" {
     annotations = {
       "ingressclass.kubernetes.io/is-default-class" = "true"
     }
-  }  
+  }
   spec {
     controller = "ingress.k8s.aws/alb"
   }

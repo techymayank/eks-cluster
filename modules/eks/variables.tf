@@ -1,7 +1,7 @@
 variable "cluster_enabled_log_types" {
   description = "A list of the desired control plane logging to enable. For more information, see Amazon EKS Control Plane Logging documentation (https://docs.aws.amazon.com/eks/latest/userguide/control-plane-logs.html)"
   type        = list(string)
-  default     = ["api","audit","authenticator"]
+  default     = ["api", "audit", "authenticator"]
 }
 
 variable "cluster_log_kms_key_id" {
@@ -245,7 +245,7 @@ variable "eks_addons_timeouts" {
   type        = map(string)
   default     = {}
 }
- ##### ROLE NODEGROUP #############
+##### ROLE NODEGROUP #############
 
 variable "workers_role_name" {
   description = "User defined workers role name."
@@ -351,7 +351,7 @@ variable "node_security_group_id" {
   default     = ""
 }
 
- variable "node_security_group_name" {
+variable "node_security_group_name" {
   description = "Name to use on node security group created"
   type        = string
   default     = null

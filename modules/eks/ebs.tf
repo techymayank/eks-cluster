@@ -1,4 +1,4 @@
-   
+
 
 data "aws_iam_policy_document" "ebs_csi_irsa" {
   statement {
@@ -36,7 +36,7 @@ resource "aws_iam_role_policy_attachment" "AmazonEBSCSIDriverPolicy" {
 resource "aws_iam_policy" "ebs_csi_policy" {
   name        = "EBS_CSI_Driver_Policy"
   description = "EBS CSI Driver policy to allow managing EBS volumes"
-  
+
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -76,6 +76,6 @@ resource "aws_iam_policy" "ebs_csi_policy" {
 
 # Attach the policy to the EKS Node Group Role
 resource "aws_iam_role_policy_attachment" "attach_ebs_csi_policy_to_ng" {
-  role       = aws_iam_role.workers[0].name  # IAM role used by the node group
+  role       = aws_iam_role.workers[0].name # IAM role used by the node group
   policy_arn = aws_iam_policy.ebs_csi_policy.arn
 }

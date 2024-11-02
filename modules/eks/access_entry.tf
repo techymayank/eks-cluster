@@ -24,10 +24,10 @@ locals {
       }
     }
   }
- merged_access_entries = merge(
+  merged_access_entries = merge(
     { for k, v in local.bootstrap_cluster_creator_admin_permissions : k => v if var.enable_cluster_creator_admin_permissions },
     var.access_entries,
-  ) 
+  )
   flattened_access_entries = flatten([
     for entry_key, entry_val in local.merged_access_entries : [
       for pol_key, pol_val in lookup(entry_val, "policy_associations", {}) :

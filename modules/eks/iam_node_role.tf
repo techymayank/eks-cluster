@@ -1,6 +1,6 @@
 ##### node group iam role ########
 resource "aws_iam_role" "workers" {
-  count = var.manage_worker_iam_resources  ? 1 : 0
+  count = var.manage_worker_iam_resources ? 1 : 0
 
   name_prefix           = var.workers_role_name != "" ? null : "${local.cluster_name}-"
   name                  = var.workers_role_name != "" ? var.workers_role_name : null
@@ -15,7 +15,7 @@ resource "aws_iam_role" "workers" {
 resource "aws_iam_role_policy_attachment" "ng_worker_policy" {
   count      = var.create_ng_role ? 1 : 0
   policy_arn = "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"
-  role       =  aws_iam_role.workers[0].name
+  role       = aws_iam_role.workers[0].name
 }
 
 resource "aws_iam_role_policy_attachment" "ng_cni_policy" {

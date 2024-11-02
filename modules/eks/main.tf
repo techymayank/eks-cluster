@@ -3,7 +3,7 @@ resource "aws_cloudwatch_log_group" "this" {
 
   name              = "/aws/eks/${var.cluster_name}/cluster"
   retention_in_days = var.cluster_log_retention_in_days
-#   kms_key_id        = var.cluster_log_kms_key_id  ####not needed as of now 
+  #   kms_key_id        = var.cluster_log_kms_key_id  ####not needed as of now 
 
   tags = var.tags
 }
@@ -67,10 +67,10 @@ resource "aws_eks_cluster" "this" {
     aws_cloudwatch_log_group.this
   ]
 
-}  
+}
 
 resource "aws_security_group" "cluster" {
-  count = var.cluster_create_security_group  ? 1 : 0
+  count = var.cluster_create_security_group ? 1 : 0
 
   name_prefix = var.cluster_name
   description = "EKS cluster security group."
@@ -98,7 +98,7 @@ resource "aws_security_group_rule" "cluster_egress_internet" {
 }
 
 resource "aws_security_group_rule" "cluster_https_worker_ingress" {
-  count = var.cluster_create_security_group  && var.worker_create_security_group ? 1 : 0
+  count = var.cluster_create_security_group && var.worker_create_security_group ? 1 : 0
 
   description              = "Allow pods to communicate with the EKS cluster API."
   protocol                 = "tcp"
@@ -110,7 +110,7 @@ resource "aws_security_group_rule" "cluster_https_worker_ingress" {
 }
 
 resource "aws_security_group_rule" "cluster_private_access_cidrs_source" {
-  for_each =  var.cluster_create_endpoint_private_access_sg_rule && var.cluster_endpoint_private_access && var.cluster_endpoint_private_access_cidrs != null ? toset(var.cluster_endpoint_private_access_cidrs) : []
+  for_each = var.cluster_create_endpoint_private_access_sg_rule && var.cluster_endpoint_private_access && var.cluster_endpoint_private_access_cidrs != null ? toset(var.cluster_endpoint_private_access_cidrs) : []
 
   description = "Allow private K8S API ingress from custom CIDR source."
   type        = "ingress"
@@ -170,7 +170,7 @@ resource "aws_eks_addon" "this" {
   tags = var.tags
 
   depends_on = [
-   module.node_groups,
-   aws_iam_openid_connect_provider.oidc_provider,
+    module.node_groups,
+    aws_iam_openid_connect_provider.oidc_provider,
   ]
 }

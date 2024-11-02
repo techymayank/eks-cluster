@@ -1,6 +1,6 @@
 ####### cluster IAM role ######
 resource "aws_iam_role" "cluster" {
-  count = var.manage_cluster_iam_resources  ? 1 : 0
+  count = var.manage_cluster_iam_resources ? 1 : 0
 
   name_prefix           = var.cluster_iam_role_name != "" ? null : var.cluster_name
   name                  = var.cluster_iam_role_name != "" ? var.cluster_iam_role_name : null
@@ -19,14 +19,14 @@ resource "aws_iam_role_policy_attachment" "cluster_AmazonEKSClusterPolicy" {
 }
 
 resource "aws_iam_role_policy_attachment" "cluster_AmazonEKSServicePolicy" {
-  count = var.manage_cluster_iam_resources  ? 1 : 0
+  count = var.manage_cluster_iam_resources ? 1 : 0
 
   policy_arn = "${local.policy_arn_prefix}/AmazonEKSServicePolicy"
   role       = local.cluster_iam_role_name
 }
 
 resource "aws_iam_role_policy_attachment" "cluster_AmazonEKSVPCResourceControllerPolicy" {
-  count = var.manage_cluster_iam_resources  ? 1 : 0
+  count = var.manage_cluster_iam_resources ? 1 : 0
 
   policy_arn = "${local.policy_arn_prefix}/AmazonEKSVPCResourceController"
   role       = local.cluster_iam_role_name

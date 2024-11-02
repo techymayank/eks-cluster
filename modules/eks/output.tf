@@ -57,8 +57,8 @@ output "cluster_oidc_issuer_url" {
 }
 
 output "cluster_identity_oidc_issuer_arn" {
-   value = aws_iam_openid_connect_provider.oidc_provider[0].arn
-   }
+  value = aws_iam_openid_connect_provider.oidc_provider[0].arn
+}
 
 output "cluster_dualstack_oidc_issuer_url" {
   description = "Dual-stack compatible URL on the EKS cluster for the OpenID Connect identity provider"

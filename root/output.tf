@@ -19,15 +19,15 @@ output "vpc_id" {
 }
 
 output "cluster_id" {
-  value = try(module.eks[0].cluster_id,null)
+  value = try(module.eks[0].cluster_id, null)
 }
 
 output "cluster_oidc_issuer_url" {
-  value = try(module.eks[0].cluster_oidc_issuer_url,null)
+  value = try(module.eks[0].cluster_oidc_issuer_url, null)
 }
 
-output "cluster_identity_oidc_issuer_arn"{
-  value = try(module.eks[0].cluster_identity_oidc_issuer_arn,null)
+output "cluster_identity_oidc_issuer_arn" {
+  value = try(module.eks[0].cluster_identity_oidc_issuer_arn, null)
 }
 
 
