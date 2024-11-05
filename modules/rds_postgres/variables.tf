@@ -170,13 +170,13 @@ variable "license_model" {
 variable "iops" {
   type        = number
   description = "The amount of provisioned IOPS, only valid for certain values of storage_type."
-  default     = 3000
+  default     = null
 }
 
 variable "storage_throughput" {
   type        = number
   description = "The storage throughput value for the DB instance. Can only be set when `storage_type` is `gp3`. Cannot be specified if the `allocated_storage` value is below a per-engine threshold."
-  default     = 125
+  default     = null
 }
 
 variable "publicly_accessible" {
