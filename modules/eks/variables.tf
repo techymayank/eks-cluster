@@ -306,7 +306,7 @@ variable "capacity_type" {
 variable "disk_size" {
   description = "Disk size in GiB for nodes. Defaults to `20`. Only valid when `use_custom_launch_template` = `false`"
   type        = number
-  default     = null
+  default     = 30
 }
 
 

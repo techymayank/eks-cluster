@@ -99,19 +99,19 @@ variable "vpc_id" {
 variable "create_eks" {
   description = "create ec2 or not"
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "create_autoscale" {
   description = "create autoscaling  or not"
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "create_loadbalancer_controller" {
   description = "create loadbalancer or not"
   type        = bool
-  default     = false
+  default     = true
 }
 
 

@@ -4,6 +4,12 @@ variable "cluster_name" {
   default     = ""
 }
 
+variable "cluster_version" {
+  description = "clsuer version"
+  type        = string
+  default     = ""
+}
+
 variable "cluster_endpoint" {
   description = "Endpoint of parent cluster"
   type        = string
@@ -87,11 +93,11 @@ variable "ami_release_version" {
   description = "AMI version to use for EKS worker nodes. Leaving it to null will use latest available version"
 }
 
-# variable "use_latest_ami_release_version" {
-#   description = "Determines whether to use the latest AMI release version for the given `ami_type` (except for `CUSTOM`). Note: `ami_type` and `cluster_version` must be supplied in order to enable this feature"
-#   type        = bool
-#   default     = false
-# }
+variable "use_latest_ami_release_version" {
+  description = "Determines whether to use the latest AMI release version for the given `ami_type` (except for `CUSTOM`). Note: `ami_type` and `cluster_version` must be supplied in order to enable this feature"
+  type        = bool
+  default     = true
+}
 variable "force_update_version" {
   description = "Force version update if existing pods are unable to be drained due to a pod disruption budget issue"
   type        = bool

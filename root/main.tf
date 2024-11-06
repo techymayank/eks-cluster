@@ -34,7 +34,7 @@ module "eks" {
   # name            = "${var.environment}-${var.project_name}"
   depends_on      = [module.vpc]
   cluster_name    = local.eks_cluster_name
-  cluster_version = "1.30"
+  cluster_version = "1.31"
   subnets         = module.vpc[0].private_subnets
   enable_irsa     = true
   tags = merge(

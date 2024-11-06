@@ -2,6 +2,7 @@ module "node_groups" {
   source = "./modules/node_groups"
 
   cluster_name        = local.cluster_name
+  cluster_version     = var.cluster_version
   cluster_endpoint    = local.cluster_endpoint
   cluster_auth_base64 = local.cluster_auth_base64
 

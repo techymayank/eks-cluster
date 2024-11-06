@@ -14,7 +14,7 @@ resource "aws_eks_node_group" "ng1" {
   # Optional
   node_group_name        = "${var.cluster_name}-ng1" 
   ami_type        = var.ami_id != "" ? null : var.ami_type
-  release_version = var.ami_id != "" ? null : var.ami_release_version
+  release_version = var.ami_id != "" ? null : var.use_latest_ami_release_version ? local.latest_ami_release_version : var.ami_release_version
   # version         = var.ami_id != "" ? null : var.cluster_version
   capacity_type        = var.workers_group_defaults["capacity_type"]
   disk_size            = var.workers_group_defaults["disk_size"]
