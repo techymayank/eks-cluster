@@ -11,7 +11,7 @@ data "aws_iam_policy_document" "ebs_csi_irsa" {
 
     condition {
       test     = "StringEquals"
-      variable = "${try(aws_eks_cluster.this[0].identity[0].oidc[0].issuer, null)}:sub"
+      variable = "${try(replace(aws_eks_cluster.this[0].identity[0].oidc[0].issuer, "https://", ""),null)}:sub"
 
       values = [
         "system:serviceaccount:kube-system:ebs-csi-controller-sa"
