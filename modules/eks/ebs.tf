@@ -23,7 +23,7 @@ data "aws_iam_policy_document" "ebs_csi_irsa" {
 }
 
 resource "aws_iam_role" "ebs_csi" {
-  name               = "ebs-csi"
+  name               = "ebs-csi-${var.cluster_name}"
   assume_role_policy = data.aws_iam_policy_document.ebs_csi_irsa.json
 }
 
@@ -34,7 +34,7 @@ resource "aws_iam_role_policy_attachment" "AmazonEBSCSIDriverPolicy" {
 
 # Create the IAM Policy for EBS CSI Driver
 resource "aws_iam_policy" "ebs_csi_policy" {
-  name        = "EBS_CSI_Driver_Policy"
+  name        = "EBS_CSI_Driver_Policy-${replace(var.cluster_name,"-","_")}"
   description = "EBS CSI Driver policy to allow managing EBS volumes"
 
   policy = jsonencode({

@@ -111,7 +111,7 @@ variable "create_autoscale" {
 variable "create_loadbalancer_controller" {
   description = "create loadbalancer or not"
   type        = bool
-  default     = true
+  default     = false
 }
 
 

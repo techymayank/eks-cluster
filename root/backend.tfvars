@@ -1,5 +1,5 @@
 bucket     = "xstrela-terraform-state"
-key        = "eks/terraform.tfstate"
+key        = "eks-qa/terraform.tfstate"
 access_key = ""
 secret_key = ""
 region     = "us-east-1"
