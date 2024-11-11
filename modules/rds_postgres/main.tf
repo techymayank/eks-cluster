@@ -1,7 +1,7 @@
 locals {
-  name                       = var.use_name_prefix ? null : "${var.project_name}-${var.environment}"
-  name_prefix                = var.use_name_prefix ? "${var.project_name}-${var.environment}" : null
-  subnet_group_description   = coalesce(var.description, format("%s subnet group", var.project_name))
+  subnet_group_name                       = var.use_name_prefix ? null : "${var.project_name}-${var.environment}-subnet-group"
+  subnet_group_name_prefix                = var.use_name_prefix ? "${var.project_name}-${var.environment}-subnet-group" : null
+  subnet_group_description   = coalesce(var.description, format("%s-%s subnet group", var.project_name,var.environment))
   parmater_group_description = coalesce(var.description, format("%s parameter group", var.project_name))
   availability_zone          = var.multi_az ? null : var.availability_zone
 }

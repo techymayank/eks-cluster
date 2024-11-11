@@ -43,8 +43,8 @@ resource "aws_security_group_rule" "egress" {
 resource "aws_db_subnet_group" "this" {
   count = var.create ? 1 : 0
 
-  name        = local.name
-  name_prefix = local.name_prefix
+  name        = local.subnet_group_name
+  name_prefix = local.subnet_group_name_prefix
   description = local.subnet_group_description
   subnet_ids  = var.subnet_ids
 
