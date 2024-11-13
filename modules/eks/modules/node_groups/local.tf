@@ -7,6 +7,7 @@ locals {
   autoscaler_enabled_tags = {
     "k8s.io/cluster-autoscaler/${var.cluster_name}" = "owned"
     "k8s.io/cluster-autoscaler/enabled"             = "true"
+    "Name"       =  "${var.cluster_name}-ng1" 
   }
   
   ssm_cluster_version = var.cluster_version != null ? var.cluster_version : ""
