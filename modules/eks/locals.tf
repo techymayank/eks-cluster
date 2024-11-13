@@ -23,7 +23,7 @@ locals {
   workers_group_defaults = {
     subnets              = var.subnets
     asg_desired_capacity = "1" # Desired worker capacity in the autoscaling group and changing its value will not affect the autoscaling group's desired capacity because the cluster-autoscaler manages up and down scaling of the nodes. Cluster-autoscaler add nodes when pods are in pending state and remove the nodes when they are not required by modifying the desired_capacity of the autoscaling group. Although an issue exists in which if the value of the asg_min_size is changed it modifies the value of asg_desired_capacity.
-    asg_max_size         = "4" # Maximum worker capacity in the autoscaling group.
+    asg_max_size         = "5" # Maximum worker capacity in the autoscaling group.
     asg_min_size         = "1"
     capacity_type        = var.capacity_type
     instance_types       = var.instance_types
