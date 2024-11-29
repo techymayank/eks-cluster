@@ -45,7 +45,17 @@ output "public_subnets_cidr_blocks" {
   value       = try(aws_subnet.public[*].cidr_block,"")
 }
 
+output "bastion_instance_id" {
+  value = aws_instance.e1[0].id
+}
 
+output "bastion_public_ip" {
+  value = aws_instance.e1[0].public_ip
+}
+
+output "bastion_private_ip" {
+  value = aws_instance.e1[0].private_ip
+}
 
 
  

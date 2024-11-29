@@ -11,12 +11,29 @@
 # }
 
 output "private_subnet" {
-  value = module.vpc[0].private_subnets
+  value = try(module.vpc[0].private_subnets,null)
+}
+
+output "public_subnet" {
+  value = try(module.vpc[0].public_subnets,null)
 }
 
 output "vpc_id" {
-  value = module.vpc[0].vpc_id
+  value = try(module.vpc[0].vpc_id,null)
 }
+
+output "vpc_cidr_block" {
+  value = try(module.vpc[0].vpc_cidr_block,null)
+}
+
+output "private_subnets_cidr_blocks" {
+  value = try(module.vpc[0].private_subnets_cidr_blocks,null)
+}
+
+output "public_subnets_cidr_blocks" {
+  value = try(module.vpc[0].public_subnets_cidr_blocks,null)
+}
+
 
 output "cluster_id" {
   value = try(module.eks[0].cluster_id, null)
@@ -30,6 +47,17 @@ output "cluster_identity_oidc_issuer_arn" {
   value = try(module.eks[0].cluster_identity_oidc_issuer_arn, null)
 }
 
+output "bastion_instance_id" {
+  value = try(module.vpc[0].bastion_instance_id,null)
+}
+
+output "bastion_public_ip" {
+  value = try(module.vpc[0].bastion_public_ip,null)
+}
+
+output "bastion_private_ip" {
+  value = try(module.vpc[0].bastion_private_ip,null)
+}
 
 
 

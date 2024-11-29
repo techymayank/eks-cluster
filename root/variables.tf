@@ -87,7 +87,7 @@ variable "enable_nat_gateway" {
 variable "az_count" {
   description = "Number of availability zones to use"
   type        = number
-  default     = 2
+  default     = 3
 }
 
 variable "vpc_id" {
@@ -111,9 +111,15 @@ variable "create_autoscale" {
 variable "create_loadbalancer_controller" {
   description = "create loadbalancer or not"
   type        = bool
-  default     = true
+  default     = false
 }
 
+variable "create_ingress_controller" {
+  description = "create ingress nginx controller or not"
+  type        = bool
+  default     = true
+
+}
 
 variable "key_name" {
   description = "key name for the pem file"

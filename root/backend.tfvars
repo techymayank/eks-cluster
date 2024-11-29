@@ -1,5 +1,5 @@
-bucket     = "xstrela-terraform-state"
-key        = "eks/terraform.tfstate"
+bucket     = "debi-bucket-test"
+key        = "eks-test/terraform.tfstate"
 access_key = ""
 secret_key = ""
 region     = "us-east-1"
