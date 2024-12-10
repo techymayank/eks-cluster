@@ -16,6 +16,7 @@ module "vpc" {
   azs             = local.selected_azs
   private_subnets = local.private_subnet_cidrs
   public_subnets  = local.public_subnet_cidrs
+  private_data_subnets = local.private_data_subnet_cidrs
   private_subnet_tags = {
     "kubernetes.io/cluster/${local.eks_cluster_name}" = "owned"
     "kubernetes.io/role/internal-elb"                 = "1"

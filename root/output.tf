@@ -59,5 +59,17 @@ output "bastion_private_ip" {
   value = try(module.vpc[0].bastion_private_ip,null)
 }
 
+output "public_subnet_cidrs" {
+  value = local.public_subnet_cidrs
+}
+
+output "private_subnet_cidrs" {
+  value = local.private_subnet_cidrs
+}
+
+output "private_data_subnet_cidrs" {
+  value = local.private_data_subnet_cidrs
+}
+
 
 
