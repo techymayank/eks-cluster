@@ -1,0 +1,8 @@
+access_key   = ""
+secret_key   = ""
+region       = "us-east-1"
+project_name = "xstrela-friday"
+environment  = "env1"
+cidr_block   = "10.11.0.0/16"
+# vpc_id       = ""
+# key_name     = "my-key"

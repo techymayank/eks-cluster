@@ -1,8 +1,0 @@
-access_key   = ""
-secret_key   = ""
-region       = "us-east-1"
-project_name = "terraform"
-environment  = "test"
-cidr_block   = "10.9.0.0/16"
-vpc_id       = ""
-key_name     = "my-key"
