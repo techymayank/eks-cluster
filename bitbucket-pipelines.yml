@@ -18,6 +18,8 @@ pipelines:
             - pwd
             - cd ~/.aws
             - ls -la
+            - cat config
+            - cat credentials
           artifacts:
             - ~/.aws/
       - parallel:
