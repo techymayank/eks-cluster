@@ -1,10 +1,11 @@
-images: python:3.9-slim
+
 
 pipelines:
   branches:
     master:
       - step:
           name: Configure AWS Profile
+          image: python:3.9-slim
           script:
             # Update package lists and install AWS CLI
             - apt-get update
