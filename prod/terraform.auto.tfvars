@@ -1,5 +1,5 @@
-access_key   = ""
-secret_key   = ""
+# access_key   = ""
+# secret_key   = ""
 region       = "us-west-2"
 project_name = "frdiay-xstrela"
 environment  = "prod"
