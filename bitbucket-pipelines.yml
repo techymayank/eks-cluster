@@ -21,6 +21,8 @@ pipelines:
               name: Deploy to Dev
               image: hashicorp/terraform:light
               script:
+                - cat ~/.aws/config
+                - cat ~/.aws/credentials
                 - export AWS_PROFILE=deployment
                 - cd dev
                 - terraform init --backend-config=backend.tfvars -reconfigure 
