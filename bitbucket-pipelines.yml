@@ -1,62 +1,55 @@
+definitions:
+  steps:
+    - step: &Configure-AWS-Profile
+        name: Configure AWS Profile
+        image: python:3.9-slim
+        script:
+          - apt-get update
+          - apt-get install -y python3-pip
+          - pip3 install awscli
+          - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID --profile deployment
+          - aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY --profile deployment
+          - aws configure set region $AWS_DEFAULT_REGION --profile deployment
+          - export AWS_PROFILE=deployment
 
+    - step: &Deploy-Terraform
+        name: Deploy with Terraform
+        image: hashicorp/terraform:light
+        caches:
+          - aws
+        script:
+          - export AWS_PROFILE=deployment
+          - terraform init --backend-config=backend.tfvars -reconfigure 
+          - terraform apply -var-file=terraform.auto.tfvars -auto-approve
+          - rm -rf .terraform
+          - rm -f terraform.lock.hcl
 
 pipelines:
+  default:
+    - step: *Configure-AWS-Profile
+    - step:
+        <<: *Deploy-Terraform
+        name: Deploy to Default
+
   branches:
     master:
-      - step:
-          name: Configure AWS Profile
-          image: python:3.9-slim
-          script:
-            # Update package lists and install AWS CLI
-            - apt-get update
-            - apt-get install -y python3-pip
-            - pip3 install awscli
-            # Configure AWS CLI profile
-            - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID --profile deployment
-            - aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY --profile deployment
-            - aws configure set region $AWS_DEFAULT_REGION --profile deployment
-            - export AWS_PROFILE=deployment
-          artifacts:
-            - ~/.aws/
+      - step: *Configure-AWS-Profile
       - parallel:
           - step:
+              <<: *Deploy-Terraform
               name: Deploy to Dev
-              image: hashicorp/terraform:light
-              caches:
-                - aws
               script:
-                - ls -la
-                - export AWS_PROFILE=deployment
                 - cd dev
-                - terraform init --backend-config=backend.tfvars -reconfigure 
-                - terraform apply -var-file=terraform.auto.tfvars -auto-approve
-                - rm -rf .terraform
-                - rm -f terraform.lock.hcl
+                - <<: *Deploy-Terraform
           - step:
+              <<: *Deploy-Terraform
               name: Deploy to Stage
-              image: hashicorp/terraform:light
-              caches:
-                - aws
               script:
-                - export AWS_PROFILE=deployment
                 - cd stage
-                - terraform init --backend-config=backend.tfvars -reconfigure 
-                - terraform apply -var-file=terraform.auto.tfvars -auto-approve
-                - rm -rf .terraform
-                - rm -f terraform.lock.hcl
+                - <<: *Deploy-Terraform
           - step:
+              <<: *Deploy-Terraform
               name: Deploy to Prod
-              image: hashicorp/terraform:light
-              caches:
-                - aws
               script:
-                - export AWS_PROFILE=deployment
                 - cd prod
-                - terraform init --backend-config=backend.tfvars -reconfigure 
-                - terraform apply -var-file=terraform.auto.tfvars -auto-approve
-                - rm -rf .terraform
-                - rm -f terraform.lock.hcl
-
-definitions:
-  caches:
-    aws: ~/.aws/
+                - <<: *Deploy-Terraform
