@@ -64,10 +64,22 @@ variable "private_subnets" {
   default     = []
 }
 
+variable "private_data_subnets" {
+  description = "A list of private data subnets inside the VPC"
+  type        = list(string)
+  default     = []
+}
+
 variable "private_subnet_suffix" {
   description = "Suffix to append to private subnets name"
   type        = string
   default     = "private"
+}
+
+variable "private_subnet_data_suffix" {
+  description = "Suffix to append to private subnets name"
+  type        = string
+  default     = "private-data"
 }
 
 variable "create_igw" {
@@ -125,6 +137,12 @@ variable "public_route_table_tags" {
 }
 
 variable "private_route_table_tags" {
+  description = "Additional tags for the public route tables"
+  type        = map(string)
+  default     = {}
+}
+
+variable "private_data_route_table_tags" {
   description = "Additional tags for the public route tables"
   type        = map(string)
   default     = {}

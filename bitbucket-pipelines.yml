@@ -1,0 +1,48 @@
+pipelines:
+  branches:
+    master:
+      - step:
+          name: Configure AWS Profile
+          image: python:3.9-slim
+          script:
+            # Update package lists and install AWS CLI
+            - apt-get update
+            - apt-get install -y python3-pip
+            - pip3 install awscli
+            # Configure AWS CLI profile
+            - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID --profile deployment
+            - aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY --profile deployment
+            - aws configure set region $AWS_DEFAULT_REGION --profile deployment
+          artifacts:
+            - ~/.aws/
+      - parallel:
+          - step:
+              name: Deploy to Dev
+              image: hashicorp/terraform:light
+              script:
+                - export AWS_PROFILE=deployment
+                - cd dev
+                - terraform init
+                - terraform apply -var-file=terraform.auto.tfvars -auto-approve
+                - rm -rf .terraform
+                - rm -f terraform.lock.hcl
+          - step:
+              name: Deploy to Stage
+              image: hashicorp/terraform:light
+              script:
+                - export AWS_PROFILE=deployment
+                - cd qa
+                - terraform init
+                - terraform apply -var-file=terraform.auto.tfvars -auto-approve
+                - rm -rf .terraform
+                - rm -f terraform.lock.hcl
+          - step:
+              name: Deploy to Prod
+              image: hashicorp/terraform:light
+              script:
+                - export AWS_PROFILE=deployment
+                - cd uat
+                - terraform init
+                - terraform apply -var-file=terraform.auto.tfvars -auto-approve
+                - rm -rf .terraform
+                - rm -f terraform.lock.hcl

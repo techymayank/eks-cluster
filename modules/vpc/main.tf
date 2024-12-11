@@ -116,7 +116,31 @@ resource "aws_subnet" "private" {
 }
 
 ################################################################################
-#   new route table  of public and private
+#                 Private  Data Subnet
+################################################################################
+
+resource "aws_subnet" "private_data" {
+  count  = var.vpc_id == "" ? "${length(var.private_data_subnets)}" : 0
+
+  vpc_id                          = "${aws_vpc.vpc[0].id}"
+  cidr_block                      = var.private_data_subnets[count.index]
+  availability_zone               = "${element(var.azs, count.index)}"
+#   availability_zone_id            =  "${element(var.azs,   count.index)}"
+  tags = merge(
+    {
+      "Name" = format(
+        "${var.name}-${var.private_subnet_data_suffix}-%s",
+        element(var.azs, count.index),
+      )
+    },
+    var.tags,
+    var.private_subnet_tags,
+  )
+}
+
+
+################################################################################
+#   new route table  of public, private and private data
 ################################################################################
 
 resource "aws_route_table" "public" {
@@ -147,6 +171,24 @@ resource "aws_route_table" "private" {
     var.private_route_table_tags,
   )
 }
+
+resource "aws_route_table" "private_data" {
+  count = var.vpc_id == ""  && length(var.private_data_subnets) > 0 ? 1 : 0
+
+  vpc_id =  "${aws_vpc.vpc[count.index].id}"
+
+  tags = merge(
+    {
+      "Name" = format(
+        "${var.name}-${var.private_subnet_data_suffix}-%s",
+        element(var.azs, count.index),
+      )
+    },
+    var.tags,
+    var.private_data_route_table_tags,
+  )
+}
+
 ################################################################################
 #   new route  of public and private
 ################################################################################
@@ -185,8 +227,6 @@ resource "aws_route_table_association" "private" {
   subnet_id = element(aws_subnet.private[*].id, count.index)
   route_table_id = element(
     aws_route_table.private[*].id, count.index)
-    
-  
 }
 
 resource "aws_route_table_association" "public" {
@@ -195,4 +235,12 @@ resource "aws_route_table_association" "public" {
   subnet_id      = element(aws_subnet.public[*].id, count.index)
   route_table_id = element(
     aws_route_table.public[*].id, count.index)
+}
+
+resource "aws_route_table_association" "private_data" {
+  count =  var.vpc_id == ""  && length(var.private_data_subnets) > 0 ? (length(var.private_data_subnets)) : 0
+
+  subnet_id = element(aws_subnet.private_data[*].id, count.index)
+  route_table_id = element(
+    aws_route_table.private_data[*].id, count.index)
 }

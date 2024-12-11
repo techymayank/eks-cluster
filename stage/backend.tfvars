@@ -1,0 +1,5 @@
+bucket     = "debi-bucket-test"
+key        = "eks/stage/terraform.tfstate"
+access_key = ""
+secret_key = ""
+region     = "us-west-2"
