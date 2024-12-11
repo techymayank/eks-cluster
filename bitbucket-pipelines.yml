@@ -22,7 +22,7 @@ pipelines:
               script:
                 - export AWS_PROFILE=deployment
                 - cd dev
-                - terraform init
+                - terraform init --backend-config=backend.tfvars -reconfigure 
                 - terraform apply -var-file=terraform.auto.tfvars -auto-approve
                 - rm -rf .terraform
                 - rm -f terraform.lock.hcl
@@ -32,7 +32,7 @@ pipelines:
               script:
                 - export AWS_PROFILE=deployment
                 - cd qa
-                - terraform init
+                - terraform init --backend-config=backend.tfvars -reconfigure 
                 - terraform apply -var-file=terraform.auto.tfvars -auto-approve
                 - rm -rf .terraform
                 - rm -f terraform.lock.hcl
@@ -42,7 +42,7 @@ pipelines:
               script:
                 - export AWS_PROFILE=deployment
                 - cd uat
-                - terraform init
+                - terraform init --backend-config=backend.tfvars -reconfigure 
                 - terraform apply -var-file=terraform.auto.tfvars -auto-approve
                 - rm -rf .terraform
                 - rm -f terraform.lock.hcl
