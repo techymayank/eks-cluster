@@ -61,3 +61,7 @@ pipelines:
                 - terraform apply -var-file=terraform.auto.tfvars -auto-approve
                 - rm -rf .terraform
                 - rm -f terraform.lock.hcl
+
+definitions:
+  caches:
+    aws: ~/.aws/
