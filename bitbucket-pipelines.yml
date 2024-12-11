@@ -13,6 +13,7 @@ pipelines:
             - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID --profile deployment
             - aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY --profile deployment
             - aws configure set region $AWS_DEFAULT_REGION --profile deployment
+            - export AWS_PROFILE=deployment
           artifacts:
             - ~/.aws/
       - parallel:
@@ -31,7 +32,7 @@ pipelines:
               image: hashicorp/terraform:light
               script:
                 - export AWS_PROFILE=deployment
-                - cd qa
+                - cd stage
                 - terraform init --backend-config=backend.tfvars -reconfigure 
                 - terraform apply -var-file=terraform.auto.tfvars -auto-approve
                 - rm -rf .terraform
@@ -41,7 +42,7 @@ pipelines:
               image: hashicorp/terraform:light
               script:
                 - export AWS_PROFILE=deployment
-                - cd uat
+                - cd prod
                 - terraform init --backend-config=backend.tfvars -reconfigure 
                 - terraform apply -var-file=terraform.auto.tfvars -auto-approve
                 - rm -rf .terraform

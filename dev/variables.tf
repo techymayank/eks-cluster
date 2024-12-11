@@ -1,12 +1,16 @@
-variable "access_key" {
-  description = "The AWS access key for the AWS provider"
-  type        = string
-}
+# variable "access_key" {
+#   description = "The AWS access key for the AWS provider"
+#   type        = string
+# }
 
-variable "secret_key" {
-  description = "The AWS secret key for the AWS provider"
-  type        = string
-  sensitive   = true
+# variable "secret_key" {
+#   description = "The AWS secret key for the AWS provider"
+#   type        = string
+#   sensitive   = true
+# }
+
+variable "aws_profile" {
+  default = "deployment"
 }
 
 variable "project_name" {
