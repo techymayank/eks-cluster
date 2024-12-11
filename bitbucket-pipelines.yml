@@ -18,10 +18,8 @@ definitions:
         caches:
           - aws
         script:
-          - terraform init --backend-config=backend.tfvars -reconfigure 
+          - terraform init --backend-config=backend.tfvars
           - terraform apply -var-file=terraform.auto.tfvars -auto-approve
-          - rm -rf .terraform
-          - rm -f terraform.lock.hcl
 
 pipelines:
   default:
@@ -39,19 +37,15 @@ pipelines:
               name: Deploy to Dev
               script:
                 - cd dev
-                - terraform init --backend-config=backend.tfvars -reconfigure
+                - terraform init --backend-config=backend.tfvars
                 - terraform apply -var-file=terraform.auto.tfvars -auto-approve
-                - rm -rf .terraform
-                - rm -f terraform.lock.hcl
           - step:
               <<: *Deploy-Terraform
               name: Deploy to Stage
               script:
                 - cd stage
-                - terraform init --backend-config=backend.tfvars -reconfigure
+                - terraform init --backend-config=backend.tfvars
                 - terraform apply -var-file=terraform.auto.tfvars -auto-approve
-                - rm -rf .terraform
-                - rm -f terraform.lock.hcl
           - step:
               <<: *Deploy-Terraform
               name: Deploy to Prod
@@ -59,8 +53,6 @@ pipelines:
                 - cd prod
                 - terraform init --backend-config=backend.tfvars -reconfigure
                 - terraform apply -var-file=terraform.auto.tfvars -auto-approve
-                - rm -rf .terraform
-                - rm -f terraform.lock.hcl
 
 definitions:
   caches:
