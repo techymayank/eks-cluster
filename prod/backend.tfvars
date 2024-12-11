@@ -1,4 +1,4 @@
-bucket     = "debi-bucket-test"
+bucket     = "terraform-infra-bucket-west-2"
 key        = "eks/prod/terraform.tfstate"
 # access_key = ""
 # secret_key = ""
