@@ -21,6 +21,16 @@ definitions:
           - terraform init --backend-config=backend.tfvars
           - terraform apply -var-file=terraform.auto.tfvars -auto-approve
 
+    - step: &Destroy-Terraform
+        name: Destroy Terraform
+        image: hashicorp/terraform:light
+        caches:
+          - aws
+        script:
+          - cd $ENVIRONMENT
+          - terraform init --backend-config=backend.tfvars
+          - terraform destroy -var-file=terraform.auto.tfvars -auto-approve      
+
 pipelines:
   default:
     - step: *Configure-AWS-Profile
@@ -53,6 +63,22 @@ pipelines:
                 - cd prod
                 - terraform init --backend-config=backend.tfvars -reconfigure
                 - terraform apply -var-file=terraform.auto.tfvars -auto-approve
+    custom:
+      destroy-dev:
+        - step:
+            <<: *Destroy-Terraform
+            name: Destroy-Terraform-dev
+            deployment: dev
+      destroy-stage:
+        - step:
+            <<: *Destroy-Terraform
+            name: Destroy-Terraform-stage
+            deployment: stage
+      destroy-prod:
+        - step:
+            <<: *Destroy-Terraform
+            name: Destroy-Terraform-prod
+            deployment: prod            
 
 definitions:
   caches:

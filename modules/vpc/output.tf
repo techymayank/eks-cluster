@@ -29,6 +29,21 @@ output "private_subnets_cidr_blocks" {
   value       = try(aws_subnet.private[*].cidr_block,"")
 }
 
+output "private_data_subnets" {
+  description = "List of IDs of private  data subnets"
+  value       = try(aws_subnet.private_data[*].id,"")
+}
+
+output "private_data_subnet_arns" {
+  description = "List of ARNs of private  data subnets"
+  value       = try(aws_subnet.private_data[*].arn,"")
+}
+
+output "private_data_subnets_cidr_blocks" {
+  description = "List of cidr_blocks of private  data subnets"
+  value       = try(aws_subnet.private_data[*].cidr_block,"")
+}
+
 
 output "public_subnets" {
   description = "List of IDs of public subnets"

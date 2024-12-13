@@ -18,6 +18,14 @@ output "public_subnet" {
   value = try(module.vpc[0].public_subnets,null)
 }
 
+output "private_data_subnets" {
+  value = try(module.vpc[0].private_data_subnets,null)
+}
+
+output "private_data_subnets_cidr_blocks" {
+  value = try(module.vpc[0].private_data_subnets_cidr_blocks,null)
+}
+
 output "vpc_id" {
   value = try(module.vpc[0].vpc_id,null)
 }

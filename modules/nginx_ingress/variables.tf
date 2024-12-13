@@ -30,7 +30,8 @@ variable "namespace" {
 
 variable "ssl_cert" {
   type    = string
-  default = "arn:aws:acm:us-east-1:282194132368:certificate/79121129-4270-46f3-bedf-16646a82d20a"
+  #default = "arn:aws:acm:us-east-1:282194132368:certificate/79121129-4270-46f3-bedf-16646a82d20a"
+  default = ""
 }
 
 variable "aws_region" {

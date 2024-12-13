@@ -34,6 +34,13 @@ output "public_subnets_cidr_blocks" {
   value = try(module.vpc[0].public_subnets_cidr_blocks,null)
 }
 
+output "private_data_subnets" {
+  value = try(module.vpc[0].private_data_subnets,null)
+}
+
+output "private_data_subnets_cidr_blocks" {
+  value = try(module.vpc[0].private_data_subnets_cidr_blocks,null)
+}
 
 output "cluster_id" {
   value = try(module.eks[0].cluster_id, null)
