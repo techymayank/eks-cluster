@@ -1,2 +1,4 @@
-root/.terraform/
-root/.terraform.*
+.terraform/
+.terraform.*
+**/.terraform/*
+**/.terraform.lock.hcl
