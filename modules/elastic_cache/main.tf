@@ -85,7 +85,7 @@ resource "aws_elasticache_replication_group" "this" {
   port                        = local.port
   preferred_cache_cluster_azs = var.preferred_cache_cluster_azs
   replicas_per_node_group     = var.replicas_per_node_group
-  replication_group_id        = var.replication_group_id
+  replication_group_id        = "${var.project_name}-${var.environment}-elastic-cache"
   security_group_names        = var.security_group_names
   security_group_ids          = local.security_group_ids
   snapshot_arns               = var.snapshot_arns
@@ -117,7 +117,7 @@ locals {
 resource "aws_cloudwatch_log_group" "this" {
   for_each = { for k, v in var.log_delivery_configuration : k => v if local.create_cloudwatch_log_group && try(v.create_cloudwatch_log_group, true) && try(v.destination_type, "") == "cloudwatch-logs" }
 
-  name              = "/aws/elasticache/${try(each.value.cloudwatch_log_group_name, coalesce( var.replication_group_id), "")}"
+  name              = "/aws/elasticache/${try(each.value.cloudwatch_log_group_name, coalesce( "${var.project_name}-${var.environment}-elastic-cache"), "")}"
   retention_in_days = try(each.value.cloudwatch_log_group_retention_in_days, 14)
   kms_key_id        = try(each.value.cloudwatch_log_group_kms_key_id, null)
   skip_destroy      = try(each.value.cloudwatch_log_group_skip_destroy, null)

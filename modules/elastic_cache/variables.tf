@@ -242,11 +242,11 @@ variable "cluster_mode" {
   default     = null
 }
 
-variable "replication_group_id" {
-  description = "Replication group identifier. When `create_replication_group` is set to `true`, this is the ID assigned to the replication group created. When `create_replication_group` is set to `false`, this is the ID of an externally created replication group"
-  type        = string
-  default     = null
-}
+# variable "replication_group_id" {
+#   description = "Replication group identifier. When `create_replication_group` is set to `true`, this is the ID assigned to the replication group created. When `create_replication_group` is set to `false`, this is the ID of an externally created replication group"
+#   type        = string
+#   default     = null
+# }
 
 variable "security_group_names" {
   description = "Names of one or more Amazon VPC security groups associated with this replication group"
