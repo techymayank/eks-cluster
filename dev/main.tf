@@ -88,40 +88,40 @@ data "aws_eks_cluster_auth" "this" {
 
 provider "kubernetes" {
   host = try(module.eks[0].cluster_endpoint, "")
-  # token                  = data.aws_eks_cluster_auth.this.token
+  token                  = data.aws_eks_cluster_auth.this.token
   cluster_ca_certificate = try(base64decode(module.eks[0].cluster_certificate_authority_data), null)
-  exec {
-    api_version = "client.authentication.k8s.io/v1beta1"
-    command     = "aws"
-    # This requires the awscli to be installed locally where Terraform is executed
-    args = ["eks", "get-token", "--cluster-name", local.eks_cluster_name]
-  }
+  # exec {
+  #   api_version = "client.authentication.k8s.io/v1beta1"
+  #   command     = "aws"
+  #   # This requires the awscli to be installed locally where Terraform is executed
+  #   args = ["eks", "get-token", "--cluster-name", local.eks_cluster_name]
+  # }
 }
 
 provider "helm" {
   kubernetes {
     host = try(module.eks[0].cluster_endpoint, "")
-    # token                  = data.aws_eks_cluster_auth.this.token
+    token                  = data.aws_eks_cluster_auth.this.token
     cluster_ca_certificate = try(base64decode(module.eks[0].cluster_certificate_authority_data), null)
-    exec {
-      api_version = "client.authentication.k8s.io/v1beta1"
-      command     = "aws"
-      # This requires the awscli to be installed locally where Terraform is executed
-      args = ["eks", "get-token", "--cluster-name", local.eks_cluster_name]
-    }
+    # exec {
+    #   api_version = "client.authentication.k8s.io/v1beta1"
+    #   command     = "aws"
+    #   # This requires the awscli to be installed locally where Terraform is executed
+    #   args = ["eks", "get-token", "--cluster-name", local.eks_cluster_name]
+    # }
   }
 }
 
 provider "kubectl" {
   load_config_file       = false
   host                   = try(module.eks[0].cluster_endpoint, "")
-  # token                  = data.aws_eks_cluster_auth.this.token
+  token                  = data.aws_eks_cluster_auth.this.token
   cluster_ca_certificate = try(base64decode(module.eks[0].cluster_certificate_authority_data), null)
-  exec {
-    api_version = "client.authentication.k8s.io/v1beta1"
-    command     = "aws"
-    # This requires the awscli to be installed locally where Terraform is executed
-    args = ["eks", "get-token", "--cluster-name", local.eks_cluster_name]
-  }
+  # exec {
+  #   api_version = "client.authentication.k8s.io/v1beta1"
+  #   command     = "aws"
+  #   # This requires the awscli to be installed locally where Terraform is executed
+  #   args = ["eks", "get-token", "--cluster-name", local.eks_cluster_name]
+  # }
 }
 
