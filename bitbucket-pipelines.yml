@@ -47,6 +47,8 @@ pipelines:
               name: Deploy full env
               script:
                 - chmod +x deploy.sh
+                - pwd 
+                - ls -la
                 - ./deploy.sh dev  prod angelo
 
     custom:
