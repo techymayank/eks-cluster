@@ -1,0 +1,8 @@
+# access_key   = ""
+# secret_key   = ""
+region       = "us-west-2"
+project_name = "frdiay-xstrela"
+environment  = "angelo"
+cidr_block   = "10.14.0.0/16"
+# vpc_id       = ""
+# key_name     = "my-key"

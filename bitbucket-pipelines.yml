@@ -39,30 +39,16 @@ pipelines:
         name: Deploy to Default
 
   branches:
-    master:
+    deploy:
       - step: *Configure-AWS-Profile
       - parallel:
           - step:
               <<: *Deploy-Terraform
-              name: Deploy to Dev
+              name: Deploy full env
               script:
-                - cd dev
-                - terraform init --backend-config=backend.tfvars
-                - terraform apply -var-file=terraform.auto.tfvars -auto-approve
-          - step:
-              <<: *Deploy-Terraform
-              name: Deploy to Stage
-              script:
-                - cd stage
-                - terraform init --backend-config=backend.tfvars
-                - terraform apply -var-file=terraform.auto.tfvars -auto-approve
-          - step:
-              <<: *Deploy-Terraform
-              name: Deploy to Prod
-              script:
-                - cd prod
-                - terraform init --backend-config=backend.tfvars -reconfigure
-                - terraform apply -var-file=terraform.auto.tfvars -auto-approve
+                - chmod +x deploy.sh
+                - ./deploy.sh dev  prod angelo
+
     custom:
       destroy-dev:
         - step:
