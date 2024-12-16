@@ -1,5 +1,5 @@
 bucket     = "terraform-infra-bucket-west-2"
-key        = "eks/stage/terraform.tfstate"
+# key        = "eks/stage/terraform.tfstate"
 # access_key = ""
 # secret_key = ""
 region     = "us-west-2"

@@ -12,10 +12,10 @@ fi
 # Compute CIDR block dynamically
 get_cidr_block() {
     case "$1" in
-        dev) echo "10.11.0.0/16" ;;
-        qa) echo "10.12.0.0/16" ;;
-        angelo) echo "10.13.0.0/16" ;;
-        prod) echo "10.14.0.0/16" ;;
+        dev) echo "10.14.0.0/16" ;;
+        qa) echo "10.15.0.0/16" ;;
+        angelo) echo "10.16.0.0/16" ;;
+        prod) echo "10.17.0.0/16" ;;
         *) echo "10.255.0.0/16" ;;
     esac
 }
