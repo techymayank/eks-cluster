@@ -3,4 +3,4 @@
 region       = "us-west-2"
 project_name = "frdiay-xstrela"
 # environment  = "stage"
-# cidr_block   = "10.11.0.0/16"
+# cidr_block   = "10.19.0.0/16"
