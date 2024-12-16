@@ -9,6 +9,17 @@ else
     environments=("$@")
 fi
 
+# Compute CIDR block dynamically
+get_cidr_block() {
+    case "$1" in
+        dev) echo "10.11.0.0/16" ;;
+        qa) echo "10.12.0.0/16" ;;
+        uat) echo "10.13.0.0/16" ;;
+        prod) echo "10.14.0.0/16" ;;
+        *) echo "10.255.0.0/16" ;;
+    esac
+}
+
 # Function to deploy a single environment
 deploy_environment() {
     env=$1
@@ -21,41 +32,31 @@ deploy_environment() {
     cd "$env" || { echo "Error: Environment folder $env not found!"; exit 1; }
 
     # Initialize Terraform backend
+    echo "Initializing Terraform for $env..."
     terraform init \
         -backend-config="backend.tfvars" \
         -backend-config="key=eks/$env/terraform.tfstate" \
         -reconfigure
 
     # Apply Terraform configuration
+    echo "Applying Terraform for $env..."
     terraform apply \
         -var="environment=$env" \
         -var="cidr_block=$cidr_block" \
         -var-file="terraform.auto.tfvars" \
-        -auto-approve > "../logs/${env}_$(date +"%Y%m%d%H%M%S").log" 2>&1 &
+        -auto-approve | tee "../logs/${env}_$(date +"%Y%m%d%H%M%S").log"
 
     # Return to base directory for the next environment
     cd ..
-}
-
-# Compute CIDR block dynamically
-get_cidr_block() {
-    case "$1" in
-        dev) echo "10.11.0.0/16" ;;
-        qa) echo "10.12.0.0/16" ;;
-        uat) echo "10.13.0.0/16" ;;
-        *) echo "10.255.0.0/16" ;; 
-    esac
+    echo "Deployment for $env completed!"
 }
 
 # Create logs directory if not exists
 mkdir -p logs
 
-# Deploy environments in parallel
+# Deploy environments sequentially with real-time logs
 for env in "${environments[@]}"; do
     deploy_environment "$env"
 done
-
-# Wait for all background jobs to finish
-wait
 
 echo "All deployments completed!"

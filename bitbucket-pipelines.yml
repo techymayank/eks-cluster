@@ -49,6 +49,8 @@ pipelines:
                 - chmod +x deploy.sh
                 - apk add --no-cache bash
                 - bash ./deploy.sh dev prod angelo
+              artifacts:
+                    - logs/**          
 
     custom:
       destroy-dev:
