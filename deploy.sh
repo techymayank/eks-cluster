@@ -36,7 +36,7 @@ deploy_environment() {
     terraform init \
         -backend-config="backend.tfvars" \
         -backend-config="key=eks/$env/terraform.tfstate" \
-        -backend-config="dynamo_table=terraform-lock-table" \
+        -backend-config="dynamodb_table=terraform-lock-table" \
         -reconfigure
 
     # Apply Terraform configuration
