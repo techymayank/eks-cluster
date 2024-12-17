@@ -48,7 +48,7 @@ pipelines:
               script:
                 - chmod +x deploy.sh
                 - apk add --no-cache bash
-                - bash ./deploy.sh dev stage angelo
+                - bash ./deploy.sh prod
               artifacts:
                     - logs/**          
 
