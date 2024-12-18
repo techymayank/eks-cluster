@@ -103,13 +103,13 @@ variable "vpc_id" {
 variable "create_eks" {
   description = "create eks or not"
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "create_autoscale" {
   description = "create autoscaling  or not"
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "create_loadbalancer_controller" {
@@ -121,8 +121,13 @@ variable "create_loadbalancer_controller" {
 variable "create_ingress_controller" {
   description = "create ingress nginx controller or not"
   type        = bool
-  default     = true
+  default     = false
 
+}
+variable "create_datadog" {
+  description = "create datadog or not"
+  type        = bool
+  default     = false
 }
 
 variable "key_name" {
@@ -147,4 +152,10 @@ variable "instance_user_name" {
   description = "Instance User Name"
   type        = string
   default     = "ubuntu"
+}
+
+variable "secret_id" {
+  description = "secret id for datadog"
+  type        = string
+  default     = "arn:aws:secretsmanager:us-west-2:282194132368:secret:datadog-SBFTpt"
 }

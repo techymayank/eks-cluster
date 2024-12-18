@@ -1,0 +1,11 @@
+clusterAgent:
+  rbac:
+    create: true
+datadog:
+  collectEvents: true
+  networkMonitoring:
+    enabled: true
+  orchestratorExplorer:
+    enabled: true
+  processAgent:
+    enabled: true

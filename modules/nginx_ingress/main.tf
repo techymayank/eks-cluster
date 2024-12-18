@@ -2,8 +2,8 @@ resource "helm_release" "nginx-ingress-controller" {
   name       = var.helm_chart_name
   repository = var.helm_chart_repo
   chart      = var.helm_chart_release_name
-   namespace        = var.namespace
-   create_namespace = var.create_namespace
+  namespace        = var.namespace
+  create_namespace = var.create_namespace
 
 
   set {

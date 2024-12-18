@@ -3,4 +3,4 @@
 region       = "us-west-2"
 project_name = "frdiay-xstrela"
 environment  = "prod"
-cidr_block   = "10.9.0.0/16"
+cidr_block   = "10.20.0.0/16"
