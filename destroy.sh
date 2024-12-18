@@ -48,7 +48,6 @@ destroy_environment() {
         -var="cidr_block=$cidr_block" \
         -var="aws_region=$aws_region" \
         -var="project_name=$project_name" \
-        # -var-file="terraform.auto.tfvars" \
         -auto-approve | tee "../logs/${env}_$(date +"%Y%m%d%H%M%S").log"
 
     # Return to base directory for the next environment

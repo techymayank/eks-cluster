@@ -46,9 +46,9 @@ pipelines:
               <<: *Deploy-Terraform
               name: Deploy full env
               script:
-                - chmod +x deploy.sh
+                - chmod +x destroy.sh
                 - apk add --no-cache bash
-                - bash ./deploy.sh dev stage 
+                - bash ./destroy.sh dev stage 
               artifacts:
                     - logs/**          
 
