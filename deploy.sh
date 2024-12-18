@@ -47,12 +47,16 @@ deploy_environment() {
     # Apply Terraform configuration
     echo "Applying Terraform for $env..."
     terraform apply \
-        -var="environment=$env" \
-        -var="cidr_block=$cidr_block" \
-        -var="region=$aws_region" \
-        -var="project_name=$project_name" \
-        # -var-file="terraform.auto.tfvars" \
-        -auto-approve | tee "../logs/${env}_$(date +"%Y%m%d%H%M%S").log"
+    -var="environment=$env" \
+    -var="cidr_block=$cidr_block" \
+    -var="region=$aws_region" \
+    -var="project_name=$project_name" \
+    -auto-approve | tee "../logs/${env}_$(date +"%Y%m%d%H%M%S").log"
+
+    if [ $? -ne 0 ]; then
+        echo "Terraform apply failed for $env. Exiting..."
+        exit 1
+    fi
 
     # Return to base directory for the next environment
     cd ..
