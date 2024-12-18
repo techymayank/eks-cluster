@@ -4,6 +4,8 @@
 set -e
 
 cd "$(dirname "$0")"
+aws_region="us-west-2"  # AWS region (same for all environments)
+project_name="friday-xstrela" 
 
 # If no arguments provided, default to "dev" environment
 if [ $# -eq 0 ]; then
@@ -47,7 +49,9 @@ deploy_environment() {
     terraform apply \
         -var="environment=$env" \
         -var="cidr_block=$cidr_block" \
-        -var-file="terraform.auto.tfvars" \
+        -var="aws_region=$aws_region" \
+        -var="project_name=$project_name" \
+        # -var-file="terraform.auto.tfvars" \
         -auto-approve | tee "../logs/${env}_$(date +"%Y%m%d%H%M%S").log"
 
     # Return to base directory for the next environment
