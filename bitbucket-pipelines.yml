@@ -48,7 +48,7 @@ pipelines:
               script:
                 - chmod +x destroy.sh
                 - apk add --no-cache bash
-                - bash ./destroy.sh prod
+                - bash ./destroy.sh dev stage angelo
               artifacts:
                     - logs/**          
 
