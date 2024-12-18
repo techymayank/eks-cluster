@@ -103,13 +103,13 @@ variable "vpc_id" {
 variable "create_eks" {
   description = "create eks or not"
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "create_autoscale" {
   description = "create autoscaling  or not"
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "create_loadbalancer_controller" {
@@ -121,13 +121,13 @@ variable "create_loadbalancer_controller" {
 variable "create_ingress_controller" {
   description = "create ingress nginx controller or not"
   type        = bool
-  default     = false
+  default     = true
 
 }
 variable "create_datadog" {
   description = "create datadog or not"
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "key_name" {
