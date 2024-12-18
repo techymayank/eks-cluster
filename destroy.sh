@@ -46,7 +46,7 @@ destroy_environment() {
     terraform destroy \
         -var="environment=$env" \
         -var="cidr_block=$cidr_block" \
-        -var="aws_region=$aws_region" \
+        -var="region=$aws_region" \
         -var="project_name=$project_name" \
         -auto-approve | tee "../logs/${env}_$(date +"%Y%m%d%H%M%S").log"
 
