@@ -32,7 +32,7 @@ resource "aws_internet_gateway" "internet_gateway" {
 resource "aws_eip" "nat" {
   count =   var.vpc_id == "" && var.enable_nat_gateway ? 1 : 0
 
-  vpc = true
+  domain = "vpc"
 
   tags = merge(
     {
@@ -44,6 +44,7 @@ resource "aws_eip" "nat" {
     var.tags,
     var.nat_eip_tags,
   )
+  depends_on = [aws_internet_gateway.internet_gateway]
 }
 
 resource "aws_nat_gateway" "this" {
