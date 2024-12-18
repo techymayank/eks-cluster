@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# Exit immediately if a command exits with a non-zero status
+set -e
+
 cd "$(dirname "$0")"
 
 # If no arguments provided, default to "dev" environment
@@ -55,9 +58,12 @@ deploy_environment() {
 # Create logs directory if not exists
 mkdir -p logs
 
-# Deploy environments sequentially with real-time logs
+# Deploy environments sequentially with error handling
 for env in "${environments[@]}"; do
-    deploy_environment "$env"
+    if ! deploy_environment "$env"; then
+        echo "Error encountered during deployment for $env. Aborting further deployments."
+        exit 1
+    fi
 done
 
-echo "All deployments completed!"
+echo "All deployments completed successfully!"
