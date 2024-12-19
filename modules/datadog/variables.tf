@@ -60,7 +60,7 @@ variable "enable_metrics_provider" {
 
 variable "datadog_agent_site" {
   type        = string
-  default     = "us.datadoghq.com"
+  default     = "us5.datadoghq.com"
   description = "The datadog endpoint to send metrics to, default datadoghq.com"
 }
 
