@@ -9,3 +9,10 @@ datadog:
     enabled: true
   processAgent:
     enabled: true
+  dogstatsd:
+    port: 8125
+    useHostPort: true
+    nonLocalTraffic: true
+  logs:
+    enabled: true
+    containerCollectAll: true  
