@@ -39,6 +39,8 @@ destroy_environment() {
         -backend-config="backend.tfvars" \
         -backend-config="key=eks/$env/terraform.tfstate" \
         -backend-config="dynamodb_table=terraform-lock-table" \
+        -backend-config="region=$aws_region" \
+        -backend-config="bucket=$bucket" \
         -reconfigure
 
     # Destroy Terraform configuration
