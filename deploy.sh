@@ -5,7 +5,7 @@ set -e
 
 cd "$(dirname "$0")"
 aws_region="us-east-2"  # AWS region (same for all environments)
-project_name="friday-xstrela" 
+project_name="debi-test" 
 bucket="debi-test-bucket-east-2" 
 
 # If no arguments provided, default to "dev" environment
