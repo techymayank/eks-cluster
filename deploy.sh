@@ -4,9 +4,9 @@
 set -e
 
 cd "$(dirname "$0")"
-aws_region="us-west-2"  # AWS region (same for all environments)
+aws_region="us-east-2"  # AWS region (same for all environments)
 project_name="friday-xstrela" 
-bucket="terraform-infra-bucket-west-2" 
+bucket="debi-test-bucket-east-2" 
 
 # If no arguments provided, default to "dev" environment
 if [ $# -eq 0 ]; then
@@ -42,7 +42,7 @@ deploy_environment() {
     terraform init \
         -backend-config="backend.tfvars" \
         -backend-config="key=eks/$env/terraform.tfstate" \
-        -backend-config="dynamodb_table=terraform-lock-table" \
+        -backend-config="dynamodb_table=terraform-lock-table-ohio" \
         -backend-config="region=$aws_region" \
         -backend-config="bucket=$bucket" \
         -reconfigure
