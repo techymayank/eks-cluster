@@ -3,6 +3,7 @@
 cd "$(dirname "$0")"
 aws_region="us-west-2"  # AWS region (same for all environments)
 project_name="friday-xstrela" 
+bucket="terraform-infra-bucket-west-2"
 
 # If no arguments provided, default to "dev" environment
 if [ $# -eq 0 ]; then
