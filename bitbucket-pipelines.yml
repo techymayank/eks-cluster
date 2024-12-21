@@ -19,11 +19,11 @@ definitions:
 
   steps:
     - step: &Deploy-Terraform
-        name: Deploy with Terraform
-        image: hashicorp/terraform:light
+        ame: Deploy with Terraform
+        image: ubuntu:latest
         script:
-          - terraform init --backend-config=backend.tfvars
-          - terraform apply -var-file=terraform.auto.tfvars -auto-approve
+          - *install-terraform
+          - *configure-aws-profile
 
     - step: &Destroy-Terraform
         name: Destroy Terraform
@@ -42,7 +42,7 @@ pipelines:
               script:
                 - *install-terraform
                 - *configure-aws-profile
-                - apk add --no-cache bash
+                - apt update --no-cache bash
                 - chmod +x destroy.sh deploy.sh
                 - ./deploy.sh dev
               artifacts:
