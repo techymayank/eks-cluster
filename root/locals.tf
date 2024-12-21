@@ -5,12 +5,12 @@ locals {
   })
   eks_cluster_name = "${var.environment}-${var.project_name}-eks"
 
-
-  selected_azs         = slice(var.azs, 0, var.az_count)
+  azs =  slice(data.aws_availability_zones.available.names, 0, 3)
+  selected_azs         = slice(local.azs, 0, var.az_count)
   # existing_az_count    = length(local.selected_azs)
-  num_public_subnets       = length(slice(var.azs, 0, var.az_count))
-  num_private_subnets      = length(slice(var.azs, 0, var.az_count))
-  num_private_data_subnets = length(slice(var.azs, 0, var.az_count)) # Adjust if using specific AZs
+  num_public_subnets       = length(slice(local.azs, 0, var.az_count))
+  num_private_subnets      = length(slice(local.azs, 0, var.az_count))
+  num_private_data_subnets = length(slice(local.azs, 0, var.az_count)) # Adjust if using specific AZs
 
   # Total CIDR count
   cidr_count = local.num_public_subnets + local.num_private_subnets + local.num_private_data_subnets

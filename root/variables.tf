@@ -66,7 +66,6 @@ data "aws_availability_zones" "available" {
 variable "azs" {
   description = "A list of the first three availability zones in the region"
   type        = list(string)
-  default     = slice(data.aws_availability_zones.available.names, 0, 3)
 }
 
 variable "public_subnet_tags" {
