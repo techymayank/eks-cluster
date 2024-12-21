@@ -30,8 +30,6 @@ definitions:
           - terraform destroy -var-file=terraform.auto.tfvars -auto-approve
 
 pipelines:
-  default:
-    - step: *Configure-AWS-Profile
 
   branches:
     deploy:
@@ -41,7 +39,7 @@ pipelines:
               name: Deploy Full Environment
               image: hashicorp/terraform:light
               script:
-                - <<: *Configure-AWS-Profile
+                - *Configure-AWS-Profile
                 - apk add --no-cache bash
                 - chmod +x destroy.sh deploy.sh
                 - ./deploy.sh dev
