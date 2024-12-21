@@ -63,10 +63,10 @@ data "aws_availability_zones" "available" {
   state = "available"
 }
 
-variable "azs" {
-  description = "A list of the first three availability zones in the region"
-  type        = list(string)
-}
+# variable "azs" {
+#   description = "A list of the first three availability zones in the region"
+#   type        = list(string)
+# }
 
 variable "public_subnet_tags" {
   description = "Additional tags for the public subnets"
