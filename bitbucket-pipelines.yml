@@ -33,7 +33,7 @@ pipelines:
 
   branches:
     deploy:
-      - step: *configure-aws-profile
+      # - step: *configure-aws-profile
       - parallel:
           - step:
               name: Deploy Full Environment
