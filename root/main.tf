@@ -60,16 +60,6 @@ module "autoscale" {
   aws_region                       = data.aws_region.current.name
 }
 
-module "loadbalancer_controller" {
-  count  = var.create_loadbalancer_controller == true ? 1 : 0
-  source = "../modules/loadbalancer_controller"
-  # depends_on      = [module.eks[0]]
-  cluster_name                     = local.eks_cluster_name
-  cluster_identity_oidc_issuer_arn = try(module.eks[0].cluster_identity_oidc_issuer_arn, "")
-  cluster_identity_oidc_issuer     = try(module.eks[0].cluster_oidc_issuer_url, "")
-  aws_region                       = data.aws_region.current.name
-}
-
 module "nginx_ingress" {
   count  = var.create_ingress_controller == true ? 1 : 0
   source = "../modules/nginx_ingress"
@@ -84,10 +74,51 @@ module "datadog" {
   count  = var.create_datadog == true ? 1 : 0
   source = "../modules/datadog"
   depends_on      = [module.eks[0]]
-  datadog_api_key = jsondecode(data.aws_secretsmanager_secret_version.datadog_keys.secret_string)["datadog_api_key"]
-  datadog_app_key = jsondecode(data.aws_secretsmanager_secret_version.datadog_keys.secret_string)["datadog_app_key"]
+  # datadog_api_key = jsondecode(data.aws_secretsmanager_secret_version.datadog_keys.secret_string)["datadog_api_key"]
+  # datadog_app_key = jsondecode(data.aws_secretsmanager_secret_version.datadog_keys.secret_string)["datadog_app_key"]
+  datadog_api_key = var.datadog_api_key
+  datadog_app_key = var.datadog_app_key
 
 }
+
+module "rds" {
+  count  = var.create_rds == true ? 1 : 0
+  source = "../modules/rds_postgres"
+  vpc_id = var.vpc_id != "" ? var.vpc_id : module.vpc[0].vpc_id
+  subnet_ids    = module.vpc[0].private_data_subnets
+  depends_on      = [module.vpc]
+  environment   = var.environment
+  project_name  = var.project_name
+  rds_instances = var.rds_instances
+}
+
+module "elastic_cache" {
+  count  = var.create_elastic_cache == true ? 1 : 0
+  source = "../modules/elastic_cache"
+  vpc_id = var.vpc_id != "" ? var.vpc_id : module.vpc[0].vpc_id
+  subnet_ids    = module.vpc[0].private_data_subnets
+  depends_on      = [module.vpc]
+  environment   = var.environment
+  project_name  = var.project_name
+  engine_version  = var.engine_version
+  node_type       = var.node_type
+  auth_token      = var.auth_token
+}
+
+module "kafka" {
+  count  = var.create_kafka == true ? 1 : 0
+  source = "../modules/kafka"
+  depends_on      = [module.vpc]
+  kafka_version = var.kafka_version
+  broker_instance_type = var.broker_instance_type
+  environment   = var.environment
+  project_name  = var.project_name
+  vpc_id = var.vpc_id != "" ? var.vpc_id : module.vpc[0].vpc_id
+  subnet_ids    = module.vpc[0].private_data_subnets
+  vpc_cidr_block  = module.vpc[0].vpc_cidr_block
+
+}
+
 
 data "aws_region" "current" {}
 
@@ -95,9 +126,9 @@ data "aws_eks_cluster_auth" "this" {
   name = local.eks_cluster_name
 }
 
-data "aws_secretsmanager_secret_version" "datadog_keys" {
-  secret_id = var.secret_id
-}
+# data "aws_secretsmanager_secret_version" "datadog_keys" {
+#   secret_id = var.secret_id
+# }
 
 provider "kubernetes" {
   host = try(module.eks[0].cluster_endpoint, "")

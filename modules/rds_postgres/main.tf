@@ -10,8 +10,8 @@ locals {
 resource "aws_db_parameter_group" "this" {
   for_each = var.rds_instances
 
-  name        = "${var.environment}-custom-${each.value.identifier}" # Custom naming
-  description = "${each.value.identifier} parameter group"           # Description based on identifier
+  name        = "${var.environment}-${var.project_name}-custom-${each.value.identifier}" # Custom naming
+  description = "${each.value.identifier}-${var.project_name}-${var.environment} parameter group"           # Description based on identifier
   family      = var.family
 
   dynamic "parameter" {
@@ -29,7 +29,7 @@ resource "aws_db_parameter_group" "this" {
   tags = merge(
     var.tags,
     {
-      "Name" = "${var.environment}-custom-${each.value.identifier}" # Custom naming in tags
+      "Name" = "${var.environment}-${var.project_name}-custom-${each.value.identifier}" # Custom naming in tags
     },
   )
 
@@ -40,13 +40,13 @@ resource "aws_db_parameter_group" "this" {
 
 resource "aws_db_instance" "rds_postgres" {
   for_each              = var.rds_instances
-  identifier            = var.use_identifier_prefix ? null : "${var.environment}-${each.value.identifier}"
-  identifier_prefix     = var.use_identifier_prefix ? "${var.environment}-${each.value.identifier}" : null
+  identifier            = var.use_identifier_prefix ? null : "${var.environment}-${var.project_name}-${each.value.identifier}"
+  identifier_prefix     = var.use_identifier_prefix ? "${var.environment}-${var.project_name}-${each.value.identifier}" : null
   allocated_storage     = each.value.allocated_storage
   max_allocated_storage = var.max_allocated_storage
   storage_type          = var.storage_type
   storage_encrypted     = var.storage_encrypted
-  db_name               = replace("${each.value.identifier}-${var.environment}", "-", "_")
+  db_name               = replace("${var.environment}-${var.project_name}-${each.value.identifier}", "-", "_")
   username              = each.value.username
   password              = each.value.password
   port                  = var.database_port
