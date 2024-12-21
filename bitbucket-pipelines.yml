@@ -1,8 +1,14 @@
 definitions:
   scripts:
+     &install-terraform |
+      # Install Terraform
+      apt-get update && apt-get install -y wget unzip git
+      wget https://releases.hashicorp.com/terraform/1.5.7/terraform_1.5.7_linux_amd64.zip
+      unzip terraform_1.5.7_linux_amd64.zip -d /usr/local/bin/
+      terraform --version  # Debug: Verify installation
     - &configure-aws-profile |
       # Install AWS CLI
-      apk update && apk add --upgrade curl curl-dev unzip
+      apt-get update && apt-get install -y curl unzip
       curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
       unzip awscliv2.zip
       ./aws/install
@@ -36,11 +42,12 @@ pipelines:
       # - step: *configure-aws-profile
       - parallel:
           - step:
-              name: Deploy Full Environment
-              image: hashicorp/terraform:light
+              <<: *Deploy-Terraform
+              name: Deploy ENVS
               script:
+                - *install-terraform
                 - *configure-aws-profile
-                - apk add --no-cache bash
+                - apt update --no-cache bash
                 - chmod +x destroy.sh deploy.sh
                 - ./deploy.sh dev
               artifacts:
