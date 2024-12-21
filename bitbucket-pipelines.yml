@@ -46,6 +46,7 @@ pipelines:
               <<: *Deploy-Terraform
               name: Deploy full env
               script:
+                - *Configure-AWS-Profile
                 - chmod +x destroy.sh deploy.sh
                 - apk add --no-cache bash
                 - bash ./deploy.sh dev
