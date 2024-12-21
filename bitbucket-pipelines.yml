@@ -1,8 +1,4 @@
 definitions:
-  caches:
-    aws: # Define the cache for AWS CLI or other AWS-related files
-      key: aws-cache
-
   scripts:
     - &install-terraform |
       # Install Terraform
@@ -26,8 +22,6 @@ definitions:
     - step: &Deploy-Terraform
         name: Deploy with Terraform
         image: hashicorp/terraform:light
-        caches:
-          - aws
         script:
           - terraform init --backend-config=backend.tfvars
           - terraform apply -var-file=terraform.auto.tfvars -auto-approve
@@ -35,8 +29,6 @@ definitions:
     - step: &Destroy-Terraform
         name: Destroy Terraform
         image: hashicorp/terraform:light
-        caches:
-          - aws
         script:
           - terraform init --backend-config=backend.tfvars
           - terraform destroy -var-file=terraform.auto.tfvars -auto-approve
