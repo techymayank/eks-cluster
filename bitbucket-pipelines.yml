@@ -27,9 +27,8 @@ definitions:
         caches:
           - aws
         script:
-          - cd $ENVIRONMENT
           - terraform init --backend-config=backend.tfvars
-          - terraform destroy -var-file=terraform.auto.tfvars -auto-approve      
+          - terraform destroy -var-file=terraform.auto.tfvars -auto-approve
 
 pipelines:
   default:
@@ -43,33 +42,16 @@ pipelines:
       - step: *Configure-AWS-Profile
       - parallel:
           - step:
-              <<: *Deploy-Terraform
-              name: Deploy full env
+              name: Deploy Full Environment
+              image: hashicorp/terraform:light
               script:
-                - *Configure-AWS-Profile
-                - chmod +x destroy.sh deploy.sh
+                - <<: *Configure-AWS-Profile
                 - apk add --no-cache bash
-                - bash ./deploy.sh dev
+                - chmod +x destroy.sh deploy.sh
+                - ./deploy.sh dev
               artifacts:
-                    - logs/**          
+                paths:
+                  - logs/**
 
-    custom:
-      destroy-dev:
-        - step:
-            <<: *Destroy-Terraform
-            name: Destroy-Terraform-dev
-            deployment: dev
-      destroy-stage:
-        - step:
-            <<: *Destroy-Terraform
-            name: Destroy-Terraform-stage
-            deployment: stage
-      destroy-prod:
-        - step:
-            <<: *Destroy-Terraform
-            name: Destroy-Terraform-prod
-            deployment: prod            
 
-definitions:
-  caches:
-    aws: ~/.aws/
+    
