@@ -33,13 +33,13 @@ pipelines:
 
   branches:
     deploy:
-      - step: *Configure-AWS-Profile
+      - step: *configure-aws-profile
       - parallel:
           - step:
               name: Deploy Full Environment
               image: hashicorp/terraform:light
               script:
-                - *Configure-AWS-Profile
+                - *configure-aws-profile
                 - apk add --no-cache bash
                 - chmod +x destroy.sh deploy.sh
                 - ./deploy.sh dev
