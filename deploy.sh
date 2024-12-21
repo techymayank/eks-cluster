@@ -46,11 +46,10 @@ check_or_create_dynamodb_table() {
             --table-name "$table_name" \
             --attribute-definitions AttributeName=LockID,AttributeType=S \
             --key-schema AttributeName=LockID,KeyType=HASH \
-            --billing-mode PAY_PER_REQUEST \
             --region "$aws_region"
 
-        echo "Waiting for DynamoDB table $table_name to be active..."
-        aws dynamodb wait table-exists --table-name "$table_name"
+        # echo "Waiting for DynamoDB table $table_name to be active..."
+        # aws dynamodb wait table-exists --table-name "$table_name"
     fi
 }
 

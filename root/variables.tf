@@ -53,10 +53,20 @@ variable "environment" {
   type        = string
 }
 
+# variable "azs" {
+#   description = "A list of availability zones names or ids in the region"
+#   type        = list(string)
+#   default     = ["us-west-2a", "us-west-2b", "us-west-2c"]
+# }
+
+data "aws_availability_zones" "available" {
+  state = "available"
+}
+
 variable "azs" {
-  description = "A list of availability zones names or ids in the region"
+  description = "A list of the first three availability zones in the region"
   type        = list(string)
-  default     = ["us-west-2a", "us-west-2b", "us-west-2c"]
+  default     = slice(data.aws_availability_zones.available.names, 0, 3)
 }
 
 variable "public_subnet_tags" {
