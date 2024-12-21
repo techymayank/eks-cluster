@@ -1,14 +1,19 @@
 definitions:
+  caches:
+    aws: # Define the cache for AWS CLI or other AWS-related files
+      key: aws-cache
+
   scripts:
     - &install-terraform |
       # Install Terraform
-      apt-get update && apt-get install -y wget unzip git
+      apk update && apk add --no-cache wget unzip git
       wget https://releases.hashicorp.com/terraform/1.5.7/terraform_1.5.7_linux_amd64.zip
       unzip terraform_1.5.7_linux_amd64.zip -d /usr/local/bin/
       terraform --version  # Debug: Verify installation
+
     - &configure-aws-profile |
       # Install AWS CLI
-      apt-get update && apt-get install -y curl unzip
+      apk update && apk add --no-cache curl unzip
       curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
       unzip awscliv2.zip
       ./aws/install
@@ -16,6 +21,7 @@ definitions:
       aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID --profile deployment
       aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY --profile deployment
       aws configure set region $AWS_DEFAULT_REGION --profile deployment
+
   steps:
     - step: &Deploy-Terraform
         name: Deploy with Terraform
@@ -36,10 +42,8 @@ definitions:
           - terraform destroy -var-file=terraform.auto.tfvars -auto-approve
 
 pipelines:
-
   branches:
     deploy:
-      # - step: *configure-aws-profile
       - parallel:
           - step:
               <<: *Deploy-Terraform
@@ -47,12 +51,9 @@ pipelines:
               script:
                 - *install-terraform
                 - *configure-aws-profile
-                - apt update --no-cache bash
+                - apk add --no-cache bash
                 - chmod +x destroy.sh deploy.sh
                 - ./deploy.sh dev
               artifacts:
                 paths:
                   - logs/**
-
-
-    
