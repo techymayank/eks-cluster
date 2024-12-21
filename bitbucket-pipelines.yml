@@ -1,17 +1,16 @@
 definitions:
+  scripts:
+    - &configure-aws-profile |
+      # Install AWS CLI
+      apk update && apk add --no-cache curl unzip
+      curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+      unzip awscliv2.zip
+      ./aws/install
+      # Configure AWS CLI
+      aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID --profile deployment
+      aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY --profile deployment
+      aws configure set region $AWS_DEFAULT_REGION --profile deployment
   steps:
-    - step: &Configure-AWS-Profile
-        name: Configure AWS Profile
-        image: python:3.9-slim
-        script:
-          - apt-get update
-          - apt-get install -y python3-pip
-          - pip3 install awscli
-          - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID --profile deployment
-          - aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY --profile deployment
-          - aws configure set region $AWS_DEFAULT_REGION --profile deployment
-          - export AWS_PROFILE=deployment
-
     - step: &Deploy-Terraform
         name: Deploy with Terraform
         image: hashicorp/terraform:light
@@ -33,9 +32,6 @@ definitions:
 pipelines:
   default:
     - step: *Configure-AWS-Profile
-    - step:
-        <<: *Deploy-Terraform
-        name: Deploy to Default
 
   branches:
     deploy:
