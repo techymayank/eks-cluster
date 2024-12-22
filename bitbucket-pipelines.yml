@@ -19,26 +19,26 @@ definitions:
 
   steps:
     - step: &Deploy-Terraform
-        ame: Deploy with Terraform
+        name: Deploy with Terraform
         image: ubuntu:latest
         script:
           - *install-terraform
           - *configure-aws-profile
 
     - step: &Destroy-Terraform
-        name: Destroy Terraform
-        image: hashicorp/terraform:light
+        name: Destroy with Terraform
+        image: ubuntu:latest
         script:
-          - terraform init --backend-config=backend.tfvars
-          - terraform destroy -var-file=terraform.auto.tfvars -auto-approve
+          - *install-terraform
+          - *configure-aws-profile
 
 pipelines:
   branches:
-    deploy:
+    destroy:
       - parallel:
           - step:
-              <<: *Deploy-Terraform
-              name: Deploy ENVS
+              <<: *Destroy-Terraform
+              name: Destroy Projetcs ENVS
               script:
                 - *install-terraform
                 - *configure-aws-profile
