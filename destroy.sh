@@ -6,16 +6,14 @@ set -e
 # Navigate to the directory where the script is located
 cd "$(dirname "$0")"
 
-# Static variables
-aws_region="us-east-2"  # AWS region (same for all environments)
-project_name="friday-xstrela"
-
-# Default to "dev" environment if no arguments are provided
-if [ $# -eq 0 ]; then
-    environments=("dev")
+# Source the config file
+if [ -f "config.sh" ]; then
+    source config.sh
 else
-    environments=("$@")
+    echo "Error: config.sh not found!"
+    exit 1
 fi
+
 
 # Function to check if S3 bucket exists
 check_bucket_exists() {
