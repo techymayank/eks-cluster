@@ -143,7 +143,7 @@ variable "create_datadog" {
 variable "create_rds" {
   description = "create rds or not"
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "create_kafka" {

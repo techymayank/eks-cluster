@@ -42,6 +42,11 @@ output "private_data_subnets_cidr_blocks" {
   value = try(module.vpc[0].private_data_subnets_cidr_blocks,null)
 }
 
+output "private_file_pem" {
+  value = try(module.vpc[0].private_file_pem,null)
+  sensitive = true
+}
+
 output "cluster_id" {
   value = try(module.eks[0].cluster_id, null)
 }

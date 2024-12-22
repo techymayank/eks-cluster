@@ -176,11 +176,11 @@ variable "root_block_volume_size" {
   default     = 8
 }
 
-variable "key_name" {
-  description = "key name for the pem file"
-  type        = string
-  default     = "test-backup"
-}
+# variable "key_name" {
+#   description = "key name for the pem file"
+#   type        = string
+#   default     = "test-backup"
+# }
 
 variable "instance_user_name" {
   description = "Instance User Name"

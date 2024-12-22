@@ -23,14 +23,12 @@ resource "aws_eks_node_group" "ng1" {
 
 
   dynamic "remote_access" {
-    for_each = length(var.remote_access) > 0 ? [var.remote_access] : []
-
-    content {
-      ec2_ssh_key = var.remote_access.ec2_ssh_key #try(remote_access.value.ec2_ssh_key, null)
-      source_security_group_ids = length(var.remote_access.source_security_group_ids) > 0 ? var.remote_access.source_security_group_ids : [var.worker_security_group_id]
-  
-    }
+  for_each = var.remote_access.ec2_ssh_key != "" ? [var.remote_access] : []
+  content {
+    ec2_ssh_key               = remote_access.value.ec2_ssh_key
+    source_security_group_ids = length(remote_access.value.source_security_group_ids) > 0 ? remote_access.value.source_security_group_ids : [var.worker_security_group_id]
   }
+}
 
    dynamic "taint" {
     for_each = var.kubernetes_taints

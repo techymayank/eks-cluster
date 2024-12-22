@@ -21,6 +21,24 @@ resource "aws_security_group" "sg" {
   }
 }
 
+resource "tls_private_key" "pk" {
+  count = var.create_module_ec2 ? 1 : 0
+  algorithm = "RSA"
+  rsa_bits  = 4096
+}
+
+resource "aws_key_pair" "kp" {
+  count = var.create_module_ec2 ? 1 : 0
+  key_name   = var.name   # Create a "myKey" to AWS!!
+  public_key = tls_private_key.pk[0].public_key_openssh
+}
+resource "local_file" "ssh_key" {
+  count = var.create_module_ec2 ? 1 : 0
+  filename = "${var.name}.pem"
+  content = tls_private_key.pk[0].private_key_pem
+}
+
+
 data "aws_ami" "ubuntu" {
   count = var.instance_user_name=="ubuntu" ? 1 : 0
   most_recent = true
@@ -98,7 +116,7 @@ resource "aws_instance" "e1" {
   ami           = var.instance_user_name == "ubuntu" ? data.aws_ami.ubuntu[count.index].id : data.aws_ami.al2[count.index].id
   instance_type = var.instance_type
   subnet_id     = aws_subnet.public[0].id
-  key_name        = var.key_name
+  key_name        = var.name
   vpc_security_group_ids =  [aws_security_group.sg[0].id]
   associate_public_ip_address = true
 

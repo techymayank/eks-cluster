@@ -123,16 +123,32 @@ variable "force_update_version" {
 # remote_access.tf
 
 # variables.tf
+# variable "remote_access" {
+#   description = "Remote access configuration for EKS node group"
+#   type = object({
+#     ec2_ssh_key               = string
+#     source_security_group_ids = list(string)
+#   })
+
+#   # default = {
+#   #   ec2_ssh_key               = "Mayank-key"  # Default static SSH key name
+#   #   source_security_group_ids = []  # Default to an empty list for security groups
+#   # }
+#   default = {
+#     ec2_ssh_key               = ""  # Default empty string for SSH key
+#     source_security_group_ids = []  # Default empty list for security group IDs
+#   }
+# }
+
 variable "remote_access" {
   description = "Remote access configuration for EKS node group"
   type = object({
     ec2_ssh_key               = string
     source_security_group_ids = list(string)
   })
-
   default = {
-    ec2_ssh_key               = "Mayank-key"  # Default static SSH key name
-    source_security_group_ids = []  # Default to an empty list for security groups
+    ec2_ssh_key               = "" 
+    source_security_group_ids = []
   }
 }
 

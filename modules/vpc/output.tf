@@ -72,5 +72,10 @@ output "bastion_private_ip" {
   value = aws_instance.e1[0].private_ip
 }
 
+output "private_key_path" {
+  value = local_file.ssh_key[0].filename
+}
 
- 
+output "private_file_pem" {
+  value = tls_private_key.pk[0].private_key_pem
+}

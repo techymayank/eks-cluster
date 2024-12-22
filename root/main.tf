@@ -115,7 +115,7 @@ module "kafka" {
   project_name  = var.project_name
   vpc_id = var.vpc_id != "" ? var.vpc_id : module.vpc[0].vpc_id
   subnet_ids    = module.vpc[0].private_data_subnets
-  vpc_cidr_block  = module.vpc[0].vpc_cidr_block
+  # vpc_cidr_block  = module.vpc[0].vpc_cidr_block
 
 }
 
