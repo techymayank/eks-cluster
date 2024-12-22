@@ -58,11 +58,11 @@ destroy_environment() {
     # Initialize Terraform backend
     echo "Initializing Terraform for $env..."
     terraform init \
-        -backend-config="path=/Users/mayankmittal/downloads/terraform.tfstate-6.json" \
-        # -backend-config="dynamodb_table=$table_name" \
-        # -backend-config="region=$aws_region" \
-        # -backend-config="bucket=$bucket_name" \
-        # -reconfigure
+        -backend-config="key=eks/$env/terraform.tfstate" \
+        -backend-config="dynamodb_table=$table_name" \
+        -backend-config="region=$aws_region" \
+        -backend-config="bucket=$bucket_name" \
+        -reconfigure
 
     if [ $? -ne 0 ]; then
         echo "Terraform init failed for $env. Exiting..."
