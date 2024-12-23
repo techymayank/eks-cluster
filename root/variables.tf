@@ -113,13 +113,13 @@ variable "vpc_id" {
 variable "create_eks" {
   description = "create eks or not"
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "create_autoscale" {
   description = "create autoscaling  or not"
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "create_loadbalancer_controller" {
@@ -131,31 +131,31 @@ variable "create_loadbalancer_controller" {
 variable "create_ingress_controller" {
   description = "create ingress nginx controller or not"
   type        = bool
-  default     = false
+  default     = true
 
 }
 variable "create_datadog" {
   description = "create datadog or not"
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "create_rds" {
   description = "create rds or not"
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "create_kafka" {
   description = "create kafka or not"
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "create_elastic_cache" {
   description = "create elastic_cache or not"
   type        = bool
-  default     = false
+  default     = true
 }
 
 
