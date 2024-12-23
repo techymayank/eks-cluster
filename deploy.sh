@@ -90,7 +90,8 @@ deploy_environment() {
     if ! terraform apply \
         -var="environment=$env" \
         -var="region=$aws_region" \
-        -var="project_name=$project_name" | tee "../logs/${env}_$(date +"%Y%m%d%H%M%S").log"; then
+        -var="project_name=$project_name" \
+        -auto-approve | tee "../logs/${env}_$(date +"%Y%m%d%H%M%S").log"; then
         echo "Terraform apply failed for $env. Exiting..."
         exit 1
     fi
