@@ -90,8 +90,7 @@ deploy_environment() {
     if ! terraform apply \
         -var="environment=$env" \
         -var="region=$aws_region" \
-        -var="project_name=$project_name" \
-        -auto-approve | tee "../logs/${env}_$(date +"%Y%m%d%H%M%S").log"; then
+        -var="project_name=$project_name" | tee "../logs/${env}_$(date +"%Y%m%d%H%M%S").log"; then
         echo "Terraform apply failed for $env. Exiting..."
         exit 1
     fi
@@ -109,6 +108,18 @@ deploy_environment() {
     mkdir -p ../artifacts
     echo "$private_key" > "$output_file"
     chmod 600 "$output_file"
+
+    # Save private key to S3 bucket
+    echo "Uploading private key to S3 bucket ${bucket_name}..."
+    aws s3 cp "$output_file" "s3://${bucket_name}/private-keys/${env}-private-key.pem" \
+        --region "$aws_region"
+
+    if [ $? -eq 0 ]; then
+        echo "Successfully uploaded private key to S3 bucket"
+    else
+        echo "Failed to upload private key to S3 bucket. Check AWS permissions."
+        exit 1
+    fi
 
     # Return to the base directory for the next environment
     cd ..
