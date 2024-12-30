@@ -22,12 +22,19 @@ resource "aws_eks_node_group" "ng1" {
   instance_types = var.workers_group_defaults["instance_types"]  #? null : var.instance_types   ---- need to chck and update 
 
 
-  dynamic "remote_access" {
-  for_each = var.remote_access.ec2_ssh_key != "" ? [var.remote_access] : []
-  content {
-    ec2_ssh_key               = remote_access.value.ec2_ssh_key
-    source_security_group_ids = length(remote_access.value.source_security_group_ids) > 0 ? remote_access.value.source_security_group_ids : [var.worker_security_group_id]
-  }
+#   dynamic "remote_access" {
+#   for_each = var.remote_access.ec2_ssh_key != "" ? [var.remote_access] : []
+#   content {
+#     ec2_ssh_key               = remote_access.value.ec2_ssh_key
+#     source_security_group_ids = length(remote_access.value.source_security_group_ids) > 0 ? remote_access.value.source_security_group_ids : [var.worker_security_group_id]
+#   }
+# }
+dynamic "remote_access" {
+ for_each = var.workers_group_defaults.key_name != "" ? [1] : []
+ content {
+   ec2_ssh_key = var.workers_group_defaults.key_name
+   source_security_group_ids = []
+ }
 }
 
    dynamic "taint" {

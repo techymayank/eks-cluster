@@ -28,6 +28,7 @@ locals {
     capacity_type        = var.capacity_type
     instance_types       = var.instance_types
     disk_size            = var.disk_size
+    key_name             = var.key_name 
 
   }
 

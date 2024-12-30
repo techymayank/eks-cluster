@@ -314,7 +314,7 @@ variable "disk_size" {
 variable "instance_types" {
   description = "Set of instance types associated with the EKS Node Group. Defaults to `[\"t3.medium\"]`"
   type        = list(string)
-  default     = ["t3.medium"]
+  default     = ["t3.medium","t3.small"]
 }
 
 # variable "ec2_ssh_key_name" {
@@ -423,4 +423,9 @@ variable "enable_cluster_creator_admin_permissions" {
   description = "Indicates whether or not to add the cluster creator (the identity used by Terraform) as an administrator via access entry"
   type        = bool
   default     = true
+}
+
+variable "key_name" {
+  description = "key_name for the key pair node group"
+  type        = string
 }
