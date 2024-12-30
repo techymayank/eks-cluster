@@ -424,3 +424,8 @@ variable "enable_cluster_creator_admin_permissions" {
   type        = bool
   default     = true
 }
+
+variable "key_name" {
+  description = "key_name for the key pair node group"
+  type        = string
+}

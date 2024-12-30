@@ -110,18 +110,6 @@ deploy_environment() {
     echo "$private_key" > "$output_file"
     chmod 600 "$output_file"
 
-    # Save private key to S3 bucket
-    echo "Uploading private key to S3 bucket ${bucket_name}..."
-    aws s3 cp "$output_file" "s3://${bucket_name}/private-keys/${env}-private-key.pem" \
-        --region "$aws_region"
-
-    if [ $? -eq 0 ]; then
-        echo "Successfully uploaded private key to S3 bucket"
-    else
-        echo "Failed to upload private key to S3 bucket. Check AWS permissions."
-        exit 1
-    fi
-
     # Return to the base directory for the next environment
     cd ..
     echo "Deployment for $env completed!"

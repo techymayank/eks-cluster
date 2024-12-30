@@ -32,7 +32,7 @@ module "eks" {
   count  = var.create_eks == true ? 1 : 0
   source = "../modules/eks"
   vpc_id = var.vpc_id != "" ? var.vpc_id : module.vpc[0].vpc_id
-  # name            = "${var.environment}-${var.project_name}"
+  key_name            = "${var.environment}-${var.project_name}"
   depends_on      = [module.vpc]
   cluster_name    = local.eks_cluster_name
   cluster_version = "1.31"
