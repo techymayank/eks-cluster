@@ -314,7 +314,7 @@ variable "disk_size" {
 variable "instance_types" {
   description = "Set of instance types associated with the EKS Node Group. Defaults to `[\"t3.medium\"]`"
   type        = list(string)
-  default     = ["t3.medium","t3.small"]
+  default     = ["t3.medium","t3.small","t3.large"]
 }
 
 # variable "ec2_ssh_key_name" {
