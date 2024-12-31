@@ -1,4 +1,4 @@
 # config.sh
-aws_region="ap-south-1"
-project_name="friday-xstrela"
-environments=("uat")
+aws_region="us-east-2"
+project_name="monday-test"
+environments=("qa")
