@@ -42,8 +42,9 @@ pipelines:
               script:
                 - *install-terraform
                 - *configure-aws-profile
+                - apt-update bash
                 - chmod +x deploy.sh config.sh destroy.sh
-                - ./deploy.sh
+                -  bash deploy.sh
               artifacts:
                 paths:
                   - logs/**
