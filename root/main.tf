@@ -60,15 +60,15 @@ module "autoscale" {
   aws_region                       = data.aws_region.current.name
 }
 
-# module "nginx_ingress" {
-#   count  = var.create_ingress_controller == true ? 1 : 0
-#   source = "../modules/nginx_ingress"
-#   depends_on      = [module.eks[0]]
-#   cluster_name                     = local.eks_cluster_name
-#   aws_region                       = data.aws_region.current.name
-#   public_subnet                    = module.vpc[0].public_subnets
+module "nginx_ingress" {
+  count  = var.create_ingress_controller == true ? 1 : 0
+  source = "../modules/nginx_ingress"
+  depends_on      = [module.eks[0]]
+  cluster_name                     = local.eks_cluster_name
+  aws_region                       = data.aws_region.current.name
+  public_subnet                    = module.vpc[0].public_subnets
 
-# }
+}
 
 module "datadog" {
   count  = var.create_datadog == true ? 1 : 0
