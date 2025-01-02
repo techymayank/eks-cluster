@@ -1,5 +1,5 @@
 module "vpc" {
-  source               = "../modules/vpc"
+  source               = "../../modules/vpc"
   count                = var.vpc_id == "" ? 1 : 0
   name                 = "${var.environment}-${var.project_name}"
   cidr_block           = var.cidr_block
@@ -30,7 +30,7 @@ module "vpc" {
 
 module "eks" {
   count  = var.create_eks == true ? 1 : 0
-  source = "../modules/eks"
+  source = "../../modules/eks"
   vpc_id = var.vpc_id != "" ? var.vpc_id : module.vpc[0].vpc_id
   key_name            = "${var.environment}-${var.project_name}"
   depends_on      = [module.vpc]
@@ -52,7 +52,7 @@ module "eks" {
 
 module "autoscale" {
   count  = var.create_autoscale == true ? 1 : 0
-  source = "../modules/autoscaling"
+  source = "../../modules/autoscaling"
   depends_on      = [module.eks[0]]
   cluster_name                     = local.eks_cluster_name
   cluster_identity_oidc_issuer_arn = try(module.eks[0].cluster_identity_oidc_issuer_arn, "")
@@ -62,7 +62,7 @@ module "autoscale" {
 
 module "nginx_ingress" {
   count  = var.create_ingress_controller == true ? 1 : 0
-  source = "../modules/nginx_ingress"
+  source = "../../modules/nginx_ingress"
   depends_on      = [module.eks[0]]
   cluster_name                     = local.eks_cluster_name
   aws_region                       = data.aws_region.current.name
@@ -72,7 +72,7 @@ module "nginx_ingress" {
 
 module "datadog" {
   count  = var.create_datadog == true ? 1 : 0
-  source = "../modules/datadog"
+  source = "../../modules/datadog"
   depends_on      = [module.eks[0]]
   # datadog_api_key = jsondecode(data.aws_secretsmanager_secret_version.datadog_keys.secret_string)["datadog_api_key"]
   # datadog_app_key = jsondecode(data.aws_secretsmanager_secret_version.datadog_keys.secret_string)["datadog_app_key"]
@@ -83,7 +83,7 @@ module "datadog" {
 
 module "rds" {
   count  = var.create_rds == true ? 1 : 0
-  source = "../modules/rds_postgres"
+  source = "../../modules/rds_postgres"
   vpc_id = var.vpc_id != "" ? var.vpc_id : module.vpc[0].vpc_id
   subnet_ids    = module.vpc[0].private_data_subnets
   depends_on      = [module.vpc]
@@ -94,7 +94,7 @@ module "rds" {
 
 module "elastic_cache" {
   count  = var.create_elastic_cache == true ? 1 : 0
-  source = "../modules/elastic_cache"
+  source = "../../modules/elastic_cache"
   vpc_id = var.vpc_id != "" ? var.vpc_id : module.vpc[0].vpc_id
   subnet_ids    = module.vpc[0].private_data_subnets
   depends_on      = [module.vpc]
@@ -107,7 +107,7 @@ module "elastic_cache" {
 
 module "kafka" {
   count  = var.create_kafka == true ? 1 : 0
-  source = "../modules/kafka"
+  source = "../../modules/kafka"
   depends_on      = [module.vpc]
   kafka_version = var.kafka_version
   broker_instance_type = var.broker_instance_type

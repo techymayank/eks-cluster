@@ -15,6 +15,25 @@ else
     exit 1
 fi
 
+setup_environments() {
+#    git config --global user.email "pipeline@bitbucket.org"
+#    git config --global user.name "Bitbucket Pipeline"
+
+   project_dir="$project_name-$aws_region"
+   mkdir -p "$project_dir"
+
+   for env in "${environments[@]}"; do
+       env_dir="$project_dir/$env"
+       mkdir -p "$env_dir"
+       cp -r root/* "$env_dir/"
+       mkdir -p "logs/$project_dir/$env"
+   done
+
+#    git add "$project_dir/"
+#    git commit -m "Setup environments for $project_name in $aws_region"
+#    git push origin HEAD:$BITBUCKET_BRANCH
+}
+
 
 # Function to check or create S3 bucket
 check_or_create_bucket() {
@@ -60,6 +79,8 @@ deploy_environment() {
     env=$1
     echo "Starting deployment for $env..."
 
+    cd "$project_name-$aws_region/$env" || exit 1
+
     # Check or create S3 bucket and DynamoDB table
     check_or_create_bucket "$env"
     check_or_create_dynamodb_table "$env"
@@ -68,10 +89,6 @@ deploy_environment() {
     bucket_name="$project_name-$env-$aws_region"
     table_name="$project_name-$env-$aws_region-dynamodb"
 
-    # Change to the environment folder
-    cd root || { echo "Error: Environment folder 'root' not found!"; exit 1; }
-
-    # Initialize Terraform backend
     echo "Initializing Terraform for $env..."
     terraform init \
         -backend-config="key=eks/$env/terraform.tfstate" \
@@ -115,7 +132,8 @@ deploy_environment() {
     echo "Deployment for $env completed!"
 }
 
-mkdir -p logs
+# mkdir -p logs
+setup_environments
 
 # Deploy environments sequentially with error handling
 echo "Starting deployment for environments: ${environments[*]}"

@@ -33,14 +33,14 @@ check_dynamodb_table_exists() {
 destroy_environment() {
    env=$1
    echo "Starting destroy for $env..."
-   
+   cd "$project_name-$aws_region/$env" || exit 1
    check_bucket_exists "$env"
    check_dynamodb_table_exists "$env"
    
    bucket_name="$project_name-$env-$aws_region"
    table_name="$project_name-$env-$aws_region-dynamodb"
    
-   cd root || { echo "Error: Environment folder 'root' not found!"; exit 1; }
+#    cd root || { echo "Error: Environment folder 'root' not found!"; exit 1; }
    
    echo "Initializing Terraform for $env..."
    terraform init \
